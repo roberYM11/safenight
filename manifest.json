@@ -1,7 +1,7 @@
 {
   "format": "safenight-context-mirror-v1",
-  "collected_at": "2026-12-14T07:50:59.801Z",
-  "workflow_run_id": "49238643592",
+  "collected_at": "2026-12-16T08:31:46.636Z",
+  "workflow_run_id": "49754051288",
   "sources": [
     {
       "id": "songpa-lights",
@@ -10,7 +10,7 @@
           "role": "metadata",
           "official_url": "https://www.data.go.kr/data/15097746/fileData.do",
           "representation": "extracted_metadata",
-          "original_sha256": "cae16cc9b6d4d405ae98b90da328b111520bbf5f6d5c96db795b4a0ab29163c5",
+          "original_sha256": "178c070b0507803d59266751359abe71ba71371ba71ff58d64e9d00ecaa8cb62",
           "sha256": "002580b00f1fd81b593b8514aef80b8cd887c969103ae83e5a8b512668ef3f1f",
           "size_bytes": 544,
           "content_type": "text/html; charset=utf-8",
@@ -20,11 +20,11 @@
           "role": "download_receipt",
           "official_url": "https://www.data.go.kr/tcs/dss/selectFileDataDownload.do",
           "representation": "raw",
-          "original_sha256": "a6de6ed6ff3746acd6c6ebb540bd6456535cccd06125debf48b26799e5330f1a",
-          "sha256": "a6de6ed6ff3746acd6c6ebb540bd6456535cccd06125debf48b26799e5330f1a",
+          "original_sha256": "0fe8303120abfec869bcab6809be3867723766f9e533907a7ef0646d40263575",
+          "sha256": "0fe8303120abfec869bcab6809be3867723766f9e533907a7ef0646d40263575",
           "size_bytes": 10436,
           "content_type": "text/html;charset=UTF-8",
-          "path": "objects/a6de6ed6ff3746acd6c6ebb540bd6456535cccd06125debf48b26799e5330f1a.bin"
+          "path": "objects/0fe8303120abfec869bcab6809be3867723766f9e533907a7ef0646d40263575.bin"
         },
         {
           "role": "csv",
@@ -45,7 +45,7 @@
           "role": "metadata",
           "official_url": "https://www.data.go.kr/data/15128039/fileData.do",
           "representation": "extracted_metadata",
-          "original_sha256": "f74594742f5e7da47be7092cf82d77482340aeedf4e6c41d0aad645541c81b6f",
+          "original_sha256": "980cbcf5f5ee22328de53986bad446c2c0f89289482e3aa3dab4c288c508329f",
           "sha256": "fa5f94484d9cf2288dcf4bf0b28cff4f03f158fb3a764d6edf4d905794b145fe",
           "size_bytes": 550,
           "content_type": "text/html; charset=utf-8",
@@ -55,11 +55,11 @@
           "role": "download_receipt",
           "official_url": "https://www.data.go.kr/tcs/dss/selectFileDataDownload.do",
           "representation": "raw",
-          "original_sha256": "f924ca3d7193aa058756d007d5a689eaeceeae7cdfa5482144992d4fae56cc2d",
-          "sha256": "f924ca3d7193aa058756d007d5a689eaeceeae7cdfa5482144992d4fae56cc2d",
+          "original_sha256": "b1c94658b7aa7a05ad3a0412279e19f5a6c90cda9eed0c6e488989a17bcd264b",
+          "sha256": "b1c94658b7aa7a05ad3a0412279e19f5a6c90cda9eed0c6e488989a17bcd264b",
           "size_bytes": 10975,
           "content_type": "text/html;charset=UTF-8",
-          "path": "objects/f924ca3d7193aa058756d007d5a689eaeceeae7cdfa5482144992d4fae56cc2d.bin"
+          "path": "objects/b1c94658b7aa7a05ad3a0412279e19f5a6c90cda9eed0c6e488989a17bcd264b.bin"
         },
         {
           "role": "csv",
@@ -90,7 +90,7 @@
           "role": "download_page",
           "official_url": "https://file.localdata.go.kr/file/cctv_info/info",
           "representation": "extracted_download_page",
-          "original_sha256": "3d2a020502ac8eaded30737f72edfa6888e2e3c79ccbcd905f88c4b7d06a92ce",
+          "original_sha256": "dc7032dd68bd169dc639570ee9e76bc3f81be4956d3990cff7d6d7a83dec985a",
           "sha256": "f91c8d49af4a405226665db7e051408586ed69cbe06ebb31c2489f9c6a7866e7",
           "size_bytes": 135,
           "content_type": "text/html; charset=utf-8",
@@ -100,11 +100,11 @@
           "role": "csv",
           "official_url": "https://file.localdata.go.kr/file/download/cctv_info/info?orgCode=3230000",
           "representation": "raw",
-          "original_sha256": "969c174f533551fe15823e400ee5e45eb6cf9628810f5382f8619e7b3bc2a875",
-          "sha256": "969c174f533551fe15823e400ee5e45eb6cf9628810f5382f8619e7b3bc2a875",
-          "size_bytes": 427057,
+          "original_sha256": "e6b32e7485b37ec7eee60aa593eadc3976c145d6098f818bf6e4aba6be1cb070",
+          "sha256": "e6b32e7485b37ec7eee60aa593eadc3976c145d6098f818bf6e4aba6be1cb070",
+          "size_bytes": 413296,
           "content_type": "text/csv;charset=UTF-8",
-          "path": "objects/969c174f533551fe15823e400ee5e45eb6cf9628810f5382f8619e7b3bc2a875.bin"
+          "path": "objects/e6b32e7485b37ec7eee60aa593eadc3976c145d6098f818bf6e4aba6be1cb070.bin"
         }
       ]
     },
@@ -125,7 +125,7 @@
           "role": "download_page",
           "official_url": "https://file.localdata.go.kr/file/cctv_info/info",
           "representation": "extracted_download_page",
-          "original_sha256": "4f06e6bf0daa1e8f2e1ef39dfb41273e038758fe1ce11ffb29ff69b30cd7cb0d",
+          "original_sha256": "77a274bbe32b0deb400e8310d96a271f96217e78bf889980b89f42d57a5efb17",
           "sha256": "d0b15b4ec607114fe606d707159b2b411e4471cb42e809672129e059c3a3e26c",
           "size_bytes": 135,
           "content_type": "text/html; charset=utf-8",
