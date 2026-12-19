@@ -1,0 +1,35 @@
+{
+  "status": "labels_unavailable",
+  "method": null,
+  "observations": 3230,
+  "map_input_overlap": {
+    "distinct_mean_pairs": 627,
+    "pairs_seen_at_multiple_sensors": 187,
+    "multi_sensor_pairs_spanning_10_points": 119
+  },
+  "sites": 652,
+  "ratings": 0,
+  "rated_observations": 0,
+  "rated_sites": 0,
+  "folds": 0,
+  "features": [
+    "조도 최대(lux)",
+    "조도 평균(lux)",
+    "조도 최소(lux)",
+    "소음 최대(dB)",
+    "소음 평균(dB)",
+    "소음 최소(dB)",
+    "소음_변동_근사(dB)",
+    "CCTV_개수_25m",
+    "가로등_개수_25m",
+    "보안등_개수_25m",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "observations_sha256": "faed0d5a370a9af59b74ac7fe4823ec8233e4d0f24e09e280444478fd74c5b42",
+  "ratings_sha256": "70f48499413f68288812a04415cdc31a0c162a0669ee4abe9bb5958560bf44b5",
+  "sklearn_version": "1.9.1",
+  "metrics": null,
+  "mean_shift_diagnostic": null,
+  "unrated_predictions": 0
+}

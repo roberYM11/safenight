@@ -1,3 +1,7 @@
+Historical run, 2026-11-05. The research rows below used misaligned columns.
+The corrected 2026-12-19 run is documented in notebook-qa.json and ../notebook-results/.
+The separate two-feature service evaluation is unchanged. Local paths below are abbreviated.
+
 $ cd backend && uv run --locked python scripts/compare_models.py --output ../docs/model-analysis
 {
   "split": {
@@ -124,7 +128,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.isotonic import IsotonicRegression
 from sklearn.model_selection import GroupShuffleSplit
 from scipy.optimize import lsq_linear
-b=Path('/Users/yumin/Documents/projects/agent/outputs')
+b=Path('<historical-outputs>')
 out=b/'pdp-score-research-2026-11-05'
 snap=b/'random-forest-pdp/input-snapshot.csv'
 raw=pd.read_csv(snap)
@@ -199,7 +203,7 @@ expected=pd.read_csv(out/'share/constraints.csv')
 assert np.all(expected.Comparisons==total) and list(expected.Reversals)==[rf_rev,new_rev]
 print('PASS research: 17089 adjacent simulated comparisons; RF 1263, final 0 (threshold 1e-6).')
 
-$ /Users/yumin/miniforge3/envs/mcp-data-projects/bin/python <research check above>
+$ python <research check above>
 PASS research: input sha, 3713 rows, 671 coordinate groups, 583 duplicate inputs+target, 11 swapped-coordinate rows in 2 groups, split 2230/740/743 rows and 402/134/135 groups, streetlight positive calibration sites 0
 facility 7 whole-snapshot count grid [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 15.0] values absent on train [15.0]
 facility 8 whole-snapshot count grid [0.0, 1.0, 2.0] values absent on train []

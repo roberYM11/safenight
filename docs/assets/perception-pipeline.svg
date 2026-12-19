@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1752" viewBox="0 0 1200 1752" role="img" aria-labelledby="title desc" xml:lang="ko">
+<title id="title">SafeNight 체감 안전도 추정 과정</title><desc id="desc">서울 센서 652곳에서 얻은 관측 3,230건을 정리했다. 설문 응답이 없어 학습은 보류한다. 응답이 모이면 같은 장소의 모든 시간대를 함께 분리한 뒤 기존 산식, 직접 예측, 잔차 보정을 비교한다. 맨 아래는 가상의 한 장면을 이용한 계산 예시다.</desc>
+<defs><radialGradient id="aura"><stop stop-color="#0a3731" stop-opacity=".61"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="1752" fill="#000"/>
+<g font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR','Noto Sans KR',sans-serif">
+<g transform="translate(47 34) scale(1.14)">
+<path d="M24 8 37 13v10c0 8-5 13-13 17C16 36 11 31 11 23V13z" fill="none" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="m18 23 4 4 8-9" fill="none" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="105" y="73" font-size="35" font-weight="800" fill="#f6f9fa" text-anchor="start" letter-spacing="-0.8">SafeNight</text>
+<text x="1142" y="70" font-size="23" font-weight="600" fill="#b0bbc3" text-anchor="end" letter-spacing="0">서울 야간 보행 연구     /     2025.10.12</text>
+<text x="58" y="163" font-size="61" font-weight="800" fill="#f6f9fa" text-anchor="start" letter-spacing="-1.9">센서 기록에서 체감점수까지</text>
+<path d="M60 202H1140" fill="none" stroke="#263237" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75 264V606" fill="none" stroke="#388d74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75 606V1322" fill="none" stroke="#417463" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 10"/>
+<circle cx="75" cy="264" r="25" fill="#6ee7b7" opacity="1"/>
+<text x="75" y="273" font-size="25" font-weight="800" fill="#06140f" text-anchor="middle" letter-spacing="0">1</text>
+<text x="130" y="277" font-size="39" font-weight="800" fill="#f6f9fa" text-anchor="start" letter-spacing="-1">야간 관측을 정리해 입력 변수 12개를 만든다</text>
+<text x="130" y="342" font-size="48" font-weight="700" fill="#f6f9fa" text-anchor="start" letter-spacing="0">3,713건</text>
+<path d="M338 325H425m-11 -9l11 9-11 9" fill="none" stroke="#6ee7b7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="465" y="342" font-size="48" font-weight="800" fill="#6ee7b7" text-anchor="start" letter-spacing="0">3,230건</text>
+<text x="663" y="340" font-size="42" font-weight="500" fill="#b0bbc3" text-anchor="start" letter-spacing="0">·</text>
+<text x="705" y="342" font-size="43" font-weight="700" fill="#f6f9fa" text-anchor="start" letter-spacing="0">센서 652곳</text>
+<text x="130" y="394" font-size="26" font-weight="500" fill="#b0bbc3" text-anchor="start" letter-spacing="0">조도 누락 94건, 좌표 오류 11건, 중복 관측 378건을 제외했다.</text>
+<rect x="130" y="436" width="76" height="10" rx="2" fill="#6ee7b7"/>
+<rect x="213" y="436" width="76" height="10" rx="2" fill="#6ee7b7"/>
+<rect x="296" y="436" width="76" height="10" rx="2" fill="#6ee7b7"/>
+<text x="130" y="489" font-size="28" font-weight="700" fill="#6ee7b7" text-anchor="start" letter-spacing="0">조도 3개</text>
+<text x="130" y="526" font-size="24" font-weight="500" fill="#b0bbc3" text-anchor="start" letter-spacing="0">최소·평균·최대</text>
+<rect x="386" y="436" width="76" height="10" rx="2" fill="#86c8ff"/>
+<rect x="469" y="436" width="76" height="10" rx="2" fill="#86c8ff"/>
+<rect x="552" y="436" width="76" height="10" rx="2" fill="#86c8ff"/>
+<rect x="635" y="436" width="76" height="10" rx="2" fill="#86c8ff"/>
+<text x="386" y="489" font-size="28" font-weight="700" fill="#86c8ff" text-anchor="start" letter-spacing="0">소음 4개</text>
+<text x="386" y="526" font-size="24" font-weight="500" fill="#b0bbc3" text-anchor="start" letter-spacing="0">최소·평균·최대·변동</text>
+<rect x="725" y="436" width="76" height="10" rx="2" fill="#bfa6ff"/>
+<rect x="808" y="436" width="76" height="10" rx="2" fill="#bfa6ff"/>
+<rect x="891" y="436" width="76" height="10" rx="2" fill="#bfa6ff"/>
+<text x="725" y="489" font-size="28" font-weight="700" fill="#bfa6ff" text-anchor="start" letter-spacing="0">주변 시설 3개</text>
+<text x="725" y="526" font-size="24" font-weight="500" fill="#b0bbc3" text-anchor="start" letter-spacing="0">반경 25m 기록 수</text>
+<rect x="981" y="436" width="76" height="10" rx="2" fill="#ffcb78"/>
+<rect x="1064" y="436" width="76" height="10" rx="2" fill="#ffcb78"/>
+<text x="981" y="489" font-size="28" font-weight="700" fill="#ffcb78" text-anchor="start" letter-spacing="0">시각 2개</text>
+<text x="981" y="526" font-size="24" font-weight="500" fill="#b0bbc3" text-anchor="start" letter-spacing="0">사인·코사인</text>
+<circle cx="75" cy="606" r="25" fill="#000" opacity="1"/>
+<circle cx="75" cy="606" r="24" stroke="#6ee7b7" stroke-width="2.4" fill="none"/>
+<text x="75" y="615" font-size="25" font-weight="800" fill="#6ee7b7" text-anchor="middle" letter-spacing="0">2</text>
+<text x="130" y="619" font-size="39" font-weight="800" fill="#f6f9fa" text-anchor="start" letter-spacing="-1">같은 장소와 시각의 설문을 관측에 연결한다</text>
+<text x="130" y="687" font-size="46" font-weight="800" fill="#6ee7b7" text-anchor="start" letter-spacing="0">S</text>
+<text x="182" y="684" font-size="32" font-weight="700" fill="#f6f9fa" text-anchor="start" letter-spacing="0">환경점수</text>
+<text x="130" y="728" font-size="25" font-weight="500" fill="#b0bbc3" text-anchor="start" letter-spacing="0">센서와 시설 기록에 기존 산식 적용</text>
+<text x="688" y="687" font-size="46" font-weight="800" fill="#bfa6ff" text-anchor="start" letter-spacing="0">Y</text>
+<text x="740" y="684" font-size="32" font-weight="700" fill="#f6f9fa" text-anchor="start" letter-spacing="0">체감점수</text>
+<text x="688" y="728" font-size="25" font-weight="500" fill="#b0bbc3" text-anchor="start" letter-spacing="0">같은 장면을 평가한 응답의 평균</text>
+<path d="M140 757v19q0 25 25 25H455m-12 -10 12 10-12 10" fill="none" stroke="#6ee7b7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1122 757v19q0 25-25 25H808m12 -10-12 10 12 10" fill="none" stroke="#bfa6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="632" y="815" font-size="44" font-weight="700" fill="#f6f9fa" text-anchor="middle" letter-spacing="0">잔차  =  Y − S</text>
+<path d="M130 866H1136" fill="none" stroke="#725435" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 9"/>
+<circle cx="144" cy="907" r="13" fill="#ffcb78" opacity="0.15"/>
+<circle cx="144" cy="907" r="6" fill="#ffcb78" opacity="1"/>
+<text x="169" y="916" font-size="27" font-weight="800" fill="#ffcb78" text-anchor="start" letter-spacing="0">현재 응답 0건</text>
+<text x="391" y="916" font-size="25" font-weight="500" fill="#b0bbc3" text-anchor="start" letter-spacing="0">두 곳 이상에서 응답이 모이면 학습과 평가를 시작한다.</text>
+<circle cx="75" cy="999" r="25" fill="#000" opacity="1"/>
+<circle cx="75" cy="999" r="24" stroke="#6ee7b7" stroke-width="2.4" fill="none"/>
+<text x="75" y="1008" font-size="25" font-weight="800" fill="#6ee7b7" text-anchor="middle" letter-spacing="0">3</text>
+<text x="130" y="1012" font-size="39" font-weight="800" fill="#f6f9fa" text-anchor="start" letter-spacing="-1">처음 보는 장소에서 세 가지 방법을 비교한다</text>
+<text x="130" y="1063" font-size="26" font-weight="500" fill="#b0bbc3" text-anchor="start" letter-spacing="0">좌표를 최대 다섯 묶음으로 나눈다. 평가할 좌표의 모든 시간대를 학습에서 제외한다.</text>
+<text x="130" y="1124" font-size="28" font-weight="800" fill="#6ee7b7" text-anchor="start" letter-spacing="0">A</text>
+<text x="180" y="1124" font-size="28" font-weight="700" fill="#f6f9fa" text-anchor="start" letter-spacing="0">기존 산식</text>
+<text x="367" y="1124" font-size="26" font-weight="500" fill="#b0bbc3" text-anchor="start" letter-spacing="0">기존 가중치 유지</text>
+<path d="M738 1114H797m-11 -9l11 9-11 9" fill="none" stroke="#6ee7b7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="835" y="1124" font-size="29" font-weight="700" fill="#6ee7b7" text-anchor="start" letter-spacing="0">환경점수 S</text>
+<text x="130" y="1184" font-size="28" font-weight="800" fill="#86c8ff" text-anchor="start" letter-spacing="0">B</text>
+<text x="180" y="1184" font-size="28" font-weight="700" fill="#f6f9fa" text-anchor="start" letter-spacing="0">직접 예측</text>
+<text x="367" y="1184" font-size="26" font-weight="500" fill="#b0bbc3" text-anchor="start" letter-spacing="0">랜덤 포레스트로 Y 학습</text>
+<path d="M738 1174H797m-11 -9l11 9-11 9" fill="none" stroke="#86c8ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="835" y="1184" font-size="29" font-weight="700" fill="#86c8ff" text-anchor="start" letter-spacing="0">예측한 체감점수</text>
+<text x="130" y="1244" font-size="28" font-weight="800" fill="#bfa6ff" text-anchor="start" letter-spacing="0">C</text>
+<text x="180" y="1244" font-size="28" font-weight="700" fill="#f6f9fa" text-anchor="start" letter-spacing="0">잔차 보정</text>
+<text x="367" y="1244" font-size="26" font-weight="500" fill="#b0bbc3" text-anchor="start" letter-spacing="0">랜덤 포레스트로 Y − S 학습</text>
+<path d="M738 1234H797m-11 -9l11 9-11 9" fill="none" stroke="#bfa6ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="835" y="1244" font-size="29" font-weight="700" fill="#bfa6ff" text-anchor="start" letter-spacing="0">S + 예측 잔차</text>
+<text x="1139" y="1244" font-size="23" font-weight="500" fill="#b0bbc3" text-anchor="end" letter-spacing="0">0~100점</text>
+<circle cx="75" cy="1322" r="25" fill="#000" opacity="1"/>
+<circle cx="75" cy="1322" r="24" stroke="#6ee7b7" stroke-width="2.4" fill="none"/>
+<text x="75" y="1331" font-size="25" font-weight="800" fill="#6ee7b7" text-anchor="middle" letter-spacing="0">4</text>
+<text x="130" y="1335" font-size="39" font-weight="800" fill="#f6f9fa" text-anchor="start" letter-spacing="-1">예측을 마친 뒤 설문 평균과의 오차를 구한다</text>
+<text x="130" y="1384" font-size="25" font-weight="500" fill="#b0bbc3" text-anchor="start" letter-spacing="0">지점마다 같은 비중으로 MAE와 RMSE를 계산한다. 평균 잔차만 더한 값과도 비교한다.</text>
+<path d="M60 1430H1140" fill="none" stroke="#263237" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="1490" font-size="34" font-weight="800" fill="#f6f9fa" text-anchor="start" letter-spacing="0">잔차 보정 예시</text>
+<text x="1140" y="1489" font-size="25" font-weight="700" fill="#ffcb78" text-anchor="end" letter-spacing="0">가상 장면  ·  실제 성능은 미측정</text>
+<text x="60" y="1545" font-size="26" font-weight="500" fill="#b0bbc3" text-anchor="start" letter-spacing="0">산식 82점에 예측 잔차 −8점을 더하면 74점이다. 설문 평균을 72점으로 가정했다.</text>
+<path d="M106 1625H1046" fill="none" stroke="#53615f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106 1619v12" fill="none" stroke="#83938e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 1619v12" fill="none" stroke="#83938e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M294 1619v12" fill="none" stroke="#83938e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M388 1619v12" fill="none" stroke="#83938e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M482 1619v12" fill="none" stroke="#83938e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M576 1619v12" fill="none" stroke="#83938e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M670 1619v12" fill="none" stroke="#83938e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M764 1619v12" fill="none" stroke="#83938e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M858 1619v12" fill="none" stroke="#83938e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M952 1619v12" fill="none" stroke="#83938e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1046 1619v12" fill="none" stroke="#83938e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1026 1603H314m11 -9-11 9 11 9" fill="none" stroke="#bfa6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="671" y="1590" font-size="27" font-weight="700" fill="#bfa6ff" text-anchor="middle" letter-spacing="0">−8점</text>
+<circle cx="106" cy="1625" r="15" fill="#000" opacity="1"/>
+<circle cx="106" cy="1625" r="10" fill="#f6f9fa" opacity="1"/>
+<text x="106" y="1676" font-size="24" font-weight="600" fill="#b0bbc3" text-anchor="middle" letter-spacing="0">설문 평균</text>
+<text x="106" y="1719" font-size="34" font-weight="800" fill="#f6f9fa" text-anchor="middle" letter-spacing="0">72점</text>
+<circle cx="294" cy="1625" r="15" fill="#000" opacity="1"/>
+<circle cx="294" cy="1625" r="10" fill="#bfa6ff" opacity="1"/>
+<text x="294" y="1676" font-size="24" font-weight="600" fill="#b0bbc3" text-anchor="middle" letter-spacing="0">보정 후</text>
+<text x="294" y="1719" font-size="34" font-weight="800" fill="#bfa6ff" text-anchor="middle" letter-spacing="0">74점</text>
+<circle cx="1046" cy="1625" r="15" fill="#000" opacity="1"/>
+<circle cx="1046" cy="1625" r="10" fill="#6ee7b7" opacity="1"/>
+<text x="1046" y="1676" font-size="24" font-weight="600" fill="#b0bbc3" text-anchor="middle" letter-spacing="0">기존 산식</text>
+<text x="1046" y="1719" font-size="34" font-weight="800" fill="#6ee7b7" text-anchor="middle" letter-spacing="0">82점</text>
+<text x="671" y="1691" font-size="30" font-weight="700" fill="#f6f9fa" text-anchor="middle" letter-spacing="0">절대오차  10점 → 2점</text>
+</g></svg>

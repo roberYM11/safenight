@@ -1,106 +1,126 @@
 # SafeNight
 
-서울에서 장소를 검색하면 주변 센서가 측정한 밝기와 소음을 보여 주는 지도. [14초 시연 영상](docs/assets/safenight-demo.mp4) · [사이트 열기 (접근 권한 필요)](https://safenight-seoul-2026.true-tang-8939.chatgpt.site/)
+**똑같이 어둡고 조용한 두 길에서 사람은 얼마나 다르게 느낄까?** SafeNight는 서울의 야간 보행 환경을 센서와 주변 시설로 점수화하고, 그 점수가 사람들이 느끼는 안심 정도와 얼마나 가까운지 알아보는 연구다.
 
-## 1. 분석의 취지
+[![서울 센서 652곳에서 두 지점을 골랐다. 평균 조도 2 lux, 소음 42 dB로 같지만 산식 점수는 91.74점과 66.74점이다. 지도 모델은 두 곳 모두 84.02점으로 추정한다.](docs/assets/same-inputs.png)](docs/assets/same-inputs.png)
 
-통계청의 2024년 사회조사에서 전국 13세 이상 인구의 30.5%가 밤에 혼자 걸을 때 불안을 느낀다고 답했다. 밤에 갈 곳의 주변이 얼마나 밝고 언제 측정한 값인지 미리 볼 수 있도록, 서울시 센서 관측과 공공시설 설치 기록을 지도에 연결했다. [2024년 사회조사](https://sri.kostat.go.kr/boardDownload.es?bid=219&list_no=433638&seq=8) · [데이터 출처](docs/data-sources.md)
+2025년 10월 12일 0시 7분, 그림의 ①과 ②는 평균 조도와 평균 소음이 같았다. 이 두 값으로 예측하는 지도 모델은 두 센서에 모두 **84.02점**을 줬다.
 
-## 2. 파이프라인과 사이트 사용 영상
+내가 만든 산식은 두 장소에 **25점 차이**를 뒀다. 센서 반경 25m 안의 CCTV 설치 기록이 ①에는 4건, ②에는 0건이었기 때문이다. 산식은 한 건당 6.25점씩 최대 25점을 더한다. 두 곳 모두 가로등은 0건, 보안등은 1건이었고 소음의 최솟값과 최댓값도 같았다. [두 행의 계산 과정](docs/scoring-and-serving.md) · [그래프 재현 코드](scripts/render-case-comparison.mjs)
 
-### 수집한 자료가 지도에 표시되기까지
+**사람이 체감하는 차이도 25점일까?** 이 질문에 답하려면 두 장소를 직접 평가한 사람들의 응답이 필요하다.
 
-센서 관측·설치 위치 파일의 원본은 R2에 보관하고, 센서 ID와 시각을 기준으로 D1에서 관측값에 좌표를 연결했다. 서울시가 값을 정정하면 이전 기록을 보관하고 지도에는 검증을 마친 최신값을 표시한다.
+[연구 실행 방법](docs/perception-study.md) · [현재 데이터 확인 결과](docs/evidence/perception-status.json) · [잠실역 지도 시연](docs/assets/safenight-demo.mp4)
 
-[![수집·조회 파이프라인](docs/assets/pipeline-collection.png)](docs/assets/pipeline-collection.png)
+## 내가 정한 점수와 사람이 느낀 점수
 
-<details>
-<summary>수집·조회 테이블 관계 (ERD)</summary>
+[2024년 사회조사](https://mods.go.kr/boardDownload.es?bid=12316&list_no=443854&seq=4#page=103)에서 밤에 혼자 걸을 때 불안을 느낀 사람은 30.5%였다. SafeNight를 시작할 때 궁금했던 건 그 불안감과 길의 밝기, 소리, 주변 시설이 어떤 관계가 있는지였다.
 
-```mermaid
-erDiagram
-    raw_objects ||..o{ observation_revisions : raw_sha
-    observation_revisions ||..o{ current_observations : revision_id
-    observation_revisions ||..o{ feature_snapshots : "관측과 위치 수정본"
-    context_snapshots ||..o{ context_current : snapshot_id
-    population_raw_objects ||..o{ population_observations : raw_sha256
-    population_observations ||..o{ population_cache : observation_id
-```
+처음에는 환경에 점수를 매기는 규칙을 만들고 랜덤 포레스트가 그 규칙을 얼마나 잘 따라가는지 확인했다. 이때는 CCTV 4건에 25점을 주는 가정 자체가 정답에 들어 있었다. 예측 오차가 아무리 작아져도 그 가정이 사람의 체감과 맞는지는 알 수 없었다.
 
-</details>
+그래서 이번 실험에서는 두 값을 따로 기록한다.
 
-### 학습 데이터에서 새 모델까지
+- **S는 환경점수다.** 센서 관측과 시설 기록에 기존 가중치를 적용해 계산한다.
+- **Y는 체감 안전도다.** 같은 장소와 시각에 대응하는 장면을 여러 사람이 0~100점으로 평가한 평균이다. 응답자는 S와 모델 예측값을 보지 않는다.
 
-학습에 쓴 관측값과 목표 점수의 버전을 함께 저장했다. 새 모델은 센서·날짜·지역을 나눠 평가하고, 기준을 통과한 모델을 운영자가 승인해 전환하면 센서 점수를 다시 계산한다. 이 교체 과정과 새 정기 수집 작업은 로컬에서 검증했다. 운영 배포는 다음 단계다. [전체 DB 구조](docs/database-structure.md) · [운영 안내](cloud/README.md)
+> **현재 상태**　652곳의 관측 3,230건을 교정했다. 연결된 체감 평가 응답은 0건이라 세 방법의 예측 오차는 아직 측정하지 못했다. 현재 지도는 평균 조도와 평균 소음으로 기존 환경점수를 추정한다.
 
-[![학습·모델 교체 파이프라인](docs/assets/pipeline-training.png)](docs/assets/pipeline-training.png)
+## 산식이 놓친 차이를 학습할 수 있을까?
 
-<details>
-<summary>학습·모델 교체 테이블 관계 (ERD)</summary>
+한 장면에서 사람들이 매긴 점수와 산식의 차이를 **잔차(Y − S)**로 둔다. 잔차가 음수이면 산식이 사람들보다 높게 평가했고, 양수이면 낮게 평가했다. 이 차이가 어떤 환경에서 반복되는지 랜덤 포레스트로 학습한다.
 
-```mermaid
-erDiagram
-    data_releases ||..o{ feature_snapshots : data_release_id
-    data_releases ||..o{ dataset_snapshots : data_release_id
-    feature_snapshots ||..o{ target_values : feature_snapshot_id
-    target_definitions ||..o{ target_values : target_version
-    target_definitions ||..o{ dataset_snapshots : target_version
-    dataset_snapshots ||..o{ training_runs : "데이터와 버전 고정"
-    training_runs |o..o{ model_artifacts : "학습 모델 산출"
-    model_artifacts ||..o{ model_activations : model_version
-    model_activations ||..o| active_models : "활성 이름과 세대"
-    feature_snapshots ||..o{ prediction_results : "입력과 버전"
-    model_artifacts ||..o{ prediction_results : "모델과 입력 버전"
-    data_releases ||..o{ point_assessments : data_release_id
-    point_assessments ||--o{ point_contributors : assessment_id
-    prediction_results ||--o{ point_contributors : prediction_id
-```
+[![SafeNight 체감 안전도 실험 파이프라인. 현재는 응답 0건으로 학습을 보류한다. 응답이 모이면 지점별로 학습과 평가를 분리하고 산식, 직접 예측, 잔차 보정의 오차를 비교한다.](docs/assets/perception-pipeline.png)](docs/assets/perception-pipeline.png)
 
-</details>
+[그림 크게 보기](docs/assets/perception-pipeline.png) · [편집용 SVG](docs/assets/perception-pipeline.svg) · [설문 양식과 실험 절차](docs/perception-study.md)
 
-### 잠실역 검색 시연
+**그림 속 보정값 −8점은 어디에서 올까?** 아래 숫자는 계산을 보여 주기 위한 가상 예시다.
 
-![잠실역을 검색하고 주변 센서와 시설을 확인하는 과정](docs/assets/safenight-demo.gif)
+1. 산식이 80점을 준 장면의 설문 평균이 65점이면 학습할 잔차는 65 − 80 = **−15점**이다. 여러 장면에서 환경 변수와 잔차를 짝지어 트리 114개를 학습한다.
+2. 처음 보는 장소의 환경 변수를 각 트리에 넣는다. 트리들이 예측한 잔차의 평균이 **−8점**이라고 가정하자. 이 장소의 환경점수가 82점이라면 보정한 점수는 82 + (−8) = **74점**이다.
+3. 예측을 마친 뒤 이 장소의 설문 평균이 72점이라고 확인하면 절대오차는 기존 산식에서 **10점**, 잔차 보정에서 **2점**이다. 실제로 효과가 있는지는 전체 평가 지점에서 다음 세 방법을 비교해야 알 수 있다.
 
-[시연 영상 MP4](docs/assets/safenight-demo.mp4)
+| 방법 | 학습 지점에서 하는 일 | 처음 보는 지점에서 내는 점수 |
+|---|---|---|
+| A · 기존 산식 | 가중치를 고정한다 | 환경점수 S |
+| B · 직접 예측 | 랜덤 포레스트가 사람의 평균 응답 Y를 학습한다 | 예측한 체감점수 |
+| C · 잔차 보정 | 같은 설정의 랜덤 포레스트가 Y − S를 학습한다 | S에 예측 잔차를 더하고 0~100으로 제한한 값 |
 
-## 3. 분석 노트북과 결과
+B와 C의 기본 입력은 똑같이 12개다. 조도와 소음의 최소·평균·최대, 소음 변동 근사값인 (최대 − 최소) ÷ 4, 시설 세 종류의 기록 수, 자정을 기준으로 이어지는 시각을 표현한 사인과 코사인 값이다. 센서 ID와 좌표는 자료를 연결하고 평가 장소를 나누는 데만 쓴다. 한 장소의 자정 관측을 학습에 쓰고 그곳의 새벽 1시 관측으로 시험하면 익숙한 장소가 평가에 섞인다. 그래서 서로 다른 두 곳 이상에서 응답이 모이면 좌표를 최대 다섯 묶음으로 나눈다. 한 묶음씩 번갈아 평가하며 **평가할 좌표의 모든 시간대**를 한꺼번에 학습에서 뺀다.
 
-**데이터 병합.** 2026년 11월 3일 야간 관측 5,233건에서 좌표와 조도·소음 값이 모두 있는 3,834건을 남겼다. 센서 947곳을 기준으로 반경 25m 안의 CCTV 설치 기록 수를 셌다. CCTV는 2022년 자료를 썼고, 확보하지 못한 조명 자료는 빈값으로 남겼다. [데이터 병합 노트북](notebooks/safenight-data-integration.ipynb)
+처음 보는 지점에서 세 방법의 평균절대오차(MAE)와 평균제곱오차의 제곱근(RMSE)를 비교한다. 한 장소에서 측정한 행이 많아도 평가에서는 장소마다 같은 비중을 준다. C가 A와 B보다 오차가 작은지 확인한다. 산식은 50~100점, 설문은 0~100점이라 모든 곳의 점수를 일괄 조정해도 오차가 줄 수 있다. 그래서 학습 자료의 평균 잔차를 모든 곳에 똑같이 더한 결과와도 비교한다. 이 비교까지 해야 장소에 따라 보정량을 다르게 학습한 효과를 설명할 수 있다. [실험 코드](notebooks/perceived_safety.py) · [입력 검사](notebooks/perception_inputs.py)
 
-**랜덤 포레스트와 PDP.** 점수 검증에는 별도로 2025년 10월 12일 관측 3,713건을 썼다. 기존 점수식에서는 주변 시설 수가 늘면 위험점수가 낮아지거나 같아진다. 이 식을 학습한 랜덤 포레스트(RF)도 같은 경향을 보이는지 확인했다. 시설 수처럼 한 조건을 바꿔 가며 모델의 평균 예측값을 그린 것이 부분의존도(PDP) 곡선이다. [RF·PDP 분석 노트북](notebooks/safenight-pdp-score-research.ipynb)
+## 한 시간의 센서 기록을 연구 자료로 만들기
 
-| 기존 점수식을 재현한 방법 | 평균 절대 오차(점) |
+센서 ID와 측정 시각을 한 행의 기준으로 삼았다. 위치 파일에서 좌표를 붙이고, 과거 시설 자료에서 센서 주변 25m의 CCTV·가로등·보안등 기록 수를 연결했다. 시설 수는 공개 자료의 행 수라서 실제 작동 중인 장치 수와 다를 수 있다.
+
+| 자료 | 전처리에서 확인한 일 | 이번 연구에서의 역할 |
+|---|---|---|
+| 2025년 10월 12일 | 원본의 열 이름은 58개였지만 데이터 행은 끝에 빈칸 6개를 포함해 64칸이었다. 예전 조도 열에 소음이, 소음 열에 진동값이 들어가 있어 원래 행 번호와 열 이름으로 복원했다. | 시설 집계가 남은 3,713행에서 조도 누락 94행, 좌표 오류 11행, 중복 378행을 빼고 3,230행을 확보했다. |
+| 2026년 11월 3일 | 정규화한 24,715건 중 야간 관측 5,233건을 골랐다. 좌표와 필수 측정값이 있는 947곳 3,834건에 2022년 CCTV 자료를 연결했다. | 별도 병합 실험이다. 가로등·보안등 자료가 빠져 있어 0건으로 채우거나 학습 자료에 합치지 않았다. |
+
+[원본 열 복구 코드](notebooks/prepare_score_research.py) · [교정한 관측 자료](notebooks/data/score_research.csv) · [자료별 출처와 한계](docs/data-sources.md) · [공간 결합 노트북](notebooks/safenight-data-integration.ipynb)
+
+### 같은 두 입력으로 놓치는 정보
+
+3,230행에서 평균 조도와 평균 소음의 조합은 627개였다. 이 중 서로 다른 센서에서 반복된 조합은 187개였고, **119개 조합에서는 가장 높은 산식 점수와 가장 낮은 점수가 10점 이상** 차이 났다. 앞의 두 센서에서 본 현상이 얼마나 흔한지 확인한 결과다. [집계 기록](docs/evidence/perception-status.json)
+
+평가용 센서 131곳의 644행을 고정하고 지도 모델에 주는 정보만 바꿔 봤다.
+
+| 원래 환경점수를 추정하는 데 쓴 정보 | MAE |
 |---|---:|
-| 랜덤 포레스트 | 0.6654 |
-| 변수별 PDP 곡선을 따로 계산해 더한 점수 | 0.7211 |
-| 조도끼리, 소음끼리 묶어 계산한 점수 | 0.4723 |
-| 시설 곡선과 가중치까지 보정한 점수 | **0.4025** |
+| 학습 자료 중앙값을 모든 곳에 적용 | 7.95점 |
+| 지도 모델의 평균 조도와 평균 소음 | 8.28점 |
+| 두 평균과 CCTV 기록 수 | 1.97점 |
+| 두 평균과 시설 세 종류의 기록 수 | 0.41점 |
 
-학습과 보정에서 빼 둔 135곳의 관측 743건에서 최종 점수식의 오차는 기존 RF보다 **39.5% 작았다**. 시설 수만 늘려 비교한 17,089쌍 중 위험점수가 오른 경우는 1,263건에서 0건으로 줄었다. [결과 그래프](docs/notebook-results/core-results.png)
+두 평균만 쓴 모델은 중앙값보다 오차가 컸다. 산식에 쓰인 시설 수를 다시 입력하자 오차가 크게 줄었다. 이 결과로 알 수 있는 건 **시설 정보가 산식 재현에 얼마나 중요한지**까지다. [입력별 결과 전체](docs/evidence/map-feature-comparison.csv)
 
-## 4. 점수를 계산한 방법과 근거
+<details>
+<summary>이전 실험에서 오차가 19.7% 줄었다는 건 무슨 의미일까?</summary>
 
-### 연구용 위험점수
+조도 세 값, 소음 세 값과 변동 근사치, 시설 세 종류를 넣은 연구용 랜덤 포레스트로 기존 산식을 재현했다. 시설 수만 늘렸을 때 모델의 예측이 어떻게 변하는지 부분의존도(PDP) 곡선으로 살폈다. 조도와 소음은 각각 묶어서 바꾸고, 시설 수가 늘어날 때 위험점수가 오르지 않도록 곡선을 조정했다.
 
-조도의 최솟값·평균·최댓값은 같은 센서가 한 시간 동안 측정한 값이다. 하나만 바꾸면 최솟값이 평균보다 높아질 수도 있어 세 값을 함께 바꿨다. 소음도 같은 방식으로 묶었다. CCTV·가로등·보안등은 시설 수가 늘 때 위험점수가 오르지 않도록 곡선을 보정했다.
+좌표 390곳에서 학습하고 131곳에서 보정한 뒤 남은 131곳 647행에서 평가했다. 시설 곡선의 방향만 제한하자 오차가 0.4719점에서 0.4725점으로 조금 커졌다. 계수까지 조정한 뒤에는 처음의 RF 0.3575점에서 최종 0.2870점으로 19.7% 줄었다. 시설 수를 늘려 본 모의 비교 14,881쌍에서 위험점수가 오른 경우는 1,779건에서 0건이 됐다.
 
-```math
-R_{\mathrm{new}}(x)
-= \mathrm{clip}_{[0,50]}\!\left[
-  \alpha + \sum_{B} w_B\,\widetilde{P}_B(x_B)
-\right],
-\qquad w_B \ge 0
+평가 장소를 바꿔 10회 반복하자 8회는 오차가 줄고 2회는 늘었다. 같은 하루를 여러 번 나눈 실험이고 가로등이 기록된 보정 지점도 3곳뿐이다. **이전 실험의 목표는 산식 S였다. 새 실험의 목표 Y에 대한 개선율은 아직 없다.**
+
+[연구 노트북](notebooks/safenight-pdp-score-research.ipynb) · [단계별 오차](docs/notebook-results/results.csv) · [시설 수 증가 검사](docs/notebook-results/constraints.csv) · [10회 분할 결과](docs/evidence/research-splits.csv)
+
+![산식 재현 방법별 오차와 CCTV·보안등 수를 바꾼 실험](docs/notebook-results/core-results.png)
+
+</details>
+
+## 지금 지도에서 보이는 점수
+
+![잠실역 주변 센서의 거리와 측정 시각을 확인하는 과정](docs/assets/safenight-demo.gif)
+
+잠실역을 검색한 시연에서 가장 가까운 센서는 304m 떨어져 있었다. 지도는 검색한 곳에서 1.5km 안에 있는 유효한 센서를 최대 8개 골라 가까운 곳에 더 큰 비중을 준다. 거리가 두 배가 되면 비중은 4분의 1로 줄고, 25m 이내에서는 같은 비중을 준다. 30시간이 지난 관측은 제외한다. 송파·서초의 주변 시설과 구역별 인구는 별도 정보로 표시한다.
+
+현재 지도 모델은 야간 다섯 시간대에 학습했지만 조회 단계에는 야간 시간 제한이 없다. 화면의 측정 시각을 함께 봐야 한다. 이 점수만으로 특정 골목의 범죄 발생 가능성이나 통행 안전을 판단할 수 없다.
+
+<details>
+<summary>수집·조회와 기존 지도 모델 교체 과정 보기</summary>
+
+[![수집·조회 구조](docs/assets/pipeline-collection.png)](docs/assets/pipeline-collection.png)
+
+원본 파일은 R2에 두고 D1에는 사용할 관측값과 위치의 버전을 기록한다. 시설·인구는 각각 조회하고, 센서 점수는 관측과 모델 버전별로 보관한다.
+
+[![기존 지도 모델의 학습과 교체](docs/assets/pipeline-training.png)](docs/assets/pipeline-training.png)
+
+매주 실행하는 지도 모델 학습에서는 산식 점수가 있는 자료로 후보 모델을 만든다. 센서·시간·지역별 검증을 통과하고 운영자가 승인하면 활성 모델을 바꿀 수 있다. 이 교체 절차는 로컬에서 시험했다. 체감 안전도 실험은 별도로 실행하며 지도 모델을 교체하지 않는다.
+
+[테이블 관계와 버전 관리](docs/database-structure.md) · [운영 안내](cloud/README.md) · [점수 산식과 거리 계산](docs/scoring-and-serving.md)
+
+</details>
+
+## 연구 재현
+
+저장소 루트에서 [uv](https://docs.astral.sh/uv/)로 실행한다. 기본 명령은 교정 자료를 읽고 체감 평가 응답이 있는지 확인한다.
+
+```sh
+uv run --project backend --python 3.12 --locked python notebooks/perceived_safety.py
 ```
 
-다섯 묶음에서 구한 점수 기여분 $\widetilde{P}_B(x_B)$에 가중치 $w_B$를 곱해 더하고, 절편 $\alpha$를 더한 값을 0~50점으로 제한했다. 가중치는 따로 남겨 둔 134곳에서 맞췄다. [산식과 가중치](docs/scoring-and-serving.md)
+저장소의 빈 응답 양식으로 실행하면 `labels_unavailable`과 `metrics: null`이 나온다. 실제 응답을 연결하는 방법, 기록할 질문, 평가용 파일과 미평가 장면의 추정값을 구분하는 방법은 [체감 안전도 실험 안내](docs/perception-study.md)에 정리했다.
 
-### 지도에 표시하는 참고점수
-
-지도에서는 평균 조도와 평균 소음으로 각 센서의 점수를 추정하고, 검색 지점에 가까운 센서에 더 큰 비중을 줬다. 이 두 값으로 학습한 RF는 트리의 말단에 필요한 최소 표본을 3개에서 1개로 줄이자 오차가 8.28점에서 8.47점으로 커졌다. 두 경우 모두 학습 자료의 중앙값을 일괄 적용한 오차(7.95점)보다 컸다. [지도 모델의 평가 결과](docs/model-analysis/metrics.json)
-
-## 5. 지도에서 볼 수 있는 정보
-
-시연에서 잠실역을 검색했을 때 가장 가까운 센서는 304m 떨어져 있었다. 화면에서 주변 센서 8곳의 거리와 측정 시각, 각 센서가 점수에 반영된 비중을 확인할 수 있다. 30시간이 지난 관측은 계산에서 뺀다. 반경 1.5km 안에 점수를 낼 수 있는 센서가 없으면 보류 사유를 표시한다. 주변 시설과 구역별 인구에는 각각 자료의 기준 시각이나 날짜를 붙였다.
-
-![잠실역 주변 센서의 관측값과 측정 시각](docs/assets/safenight-current-ui.png)
+[관측 양식](notebooks/data/templates/observations.csv) · [응답 양식](notebooks/data/templates/ratings.csv) · [기존 노트북 재현](notebooks/README.md) · [지도 열기 · 접근 권한 필요](https://safenight-seoul-2026.true-tang-8939.chatgpt.site/)

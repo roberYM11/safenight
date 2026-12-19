@@ -36,3 +36,9 @@ class GroupShuffleSplit:
     def split(
         self, x: NDArray[np.float64], y: NDArray[np.float64], groups: NDArray[np.str_]
     ) -> Iterator[tuple[NDArray[np.int64], NDArray[np.int64]]]: ...
+
+class GroupKFold:
+    def __init__(self, n_splits: int) -> None: ...
+    def split(
+        self, x: NDArray[np.float64], /, *, groups: NDArray[np.int64]
+    ) -> Iterator[tuple[NDArray[np.int64], NDArray[np.int64]]]: ...

@@ -5,6 +5,6 @@ array overloads absent from the installed third-party sklearn stubs.
 """
 
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import GroupShuffleSplit
+from sklearn.model_selection import GroupKFold, GroupShuffleSplit
 
-__all__ = ["GroupShuffleSplit", "RandomForestRegressor"]
+__all__ = ["GroupKFold", "GroupShuffleSplit", "RandomForestRegressor"]

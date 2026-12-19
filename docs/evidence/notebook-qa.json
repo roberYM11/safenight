@@ -1,22 +1,7 @@
 {
-  "surface": "Jupyter MCP execute_cell top-to-bottom",
-  "python_executable": "/Users/yumin/miniforge3/envs/mcp-data-projects/bin/python",
+  "date": "2026-12-19",
+  "surface": "Local Python, code cells executed top to bottom in isolated namespaces, original notebooks untouched during verification",
   "python_version": "3.11.15",
-  "kernel_restarted": false,
-  "notebooks": [
-    {
-      "notebook": "safenight-data-integration.ipynb",
-      "code_cells_executed": 5,
-      "sha256": "1d75a39f5fbb6c1ddeecc0250ebdb44a16a22833e2ba4ef00d63d5b695f67cdf",
-      "errors": 0
-    },
-    {
-      "notebook": "safenight-pdp-score-research.ipynb",
-      "code_cells_executed": 7,
-      "sha256": "536e7f3566df8c70db04befa51b89a9033833144d0f729a0831c608cab07a6d7",
-      "errors": 0
-    }
-  ],
   "versions": {
     "numpy": "2.4.6",
     "pandas": "3.0.3",
@@ -25,7 +10,21 @@
     "matplotlib": "3.11.0",
     "nbformat": "5.10.4"
   },
-  "research_input_sha256": "a1dc296a0a4723af2a1b32f187d18f271f29ddd2fd591d2be1bbddae8dcf74be",
+  "notebooks": [
+    {
+      "notebook": "safenight-data-integration.ipynb",
+      "sha256": "1d75a39f5fbb6c1ddeecc0250ebdb44a16a22833e2ba4ef00d63d5b695f67cdf",
+      "code_cells_executed": 5,
+      "errors": 0
+    },
+    {
+      "notebook": "safenight-pdp-score-research.ipynb",
+      "sha256": "90861594429c3980fadab7516b76e02020bd3fcbf75d45d0481b1812f56d5ae2",
+      "code_cells_executed": 7,
+      "errors": 0
+    }
+  ],
+  "research_input_sha256": "faed0d5a370a9af59b74ac7fe4823ec8233e4d0f24e09e280444478fd74c5b42",
   "merge": {
     "date": "2026-11-03",
     "timezone": "Asia/Seoul",
@@ -63,60 +62,46 @@
   "research_metrics": [
     {
       "Method": "Original RF",
-      "MAE": 0.6653955136561667,
-      "RMSE": 1.249779429193904
+      "MAE": 0.35752969469555057,
+      "RMSE": 0.9972711616098842
     },
     {
       "Method": "Single PDP sum",
-      "MAE": 0.7210714336543547,
-      "RMSE": 1.2223784442088113
+      "MAE": 0.5101055251653145,
+      "RMSE": 1.2466897329551985
     },
     {
       "Method": "Block PDP sum",
-      "MAE": 0.4722716310299442,
-      "RMSE": 0.8616936460687551
+      "MAE": 0.4719024588225926,
+      "RMSE": 1.193072539059929
     },
     {
       "Method": "Shape constraints",
-      "MAE": 0.4687281334217126,
-      "RMSE": 0.8608689663017954
+      "MAE": 0.47249286542653063,
+      "RMSE": 1.193126055867256
     },
     {
       "Method": "Final score",
-      "MAE": 0.4025046427192477,
-      "RMSE": 0.8025477043804767
+      "MAE": 0.2870224793497413,
+      "RMSE": 0.8039316089640979
     }
   ],
   "research_constraints": [
     {
       "Method": "Original RF",
-      "Comparisons": 17089,
-      "Reversals": 1263,
-      "Max increase": 1.4736609845704152,
-      "Post-cap change": 1.101681283047057
+      "Comparisons": 14881,
+      "Reversals": 1779,
+      "Max increase": 13.367109031515312,
+      "Post-cap change": 0.39032468544445464
     },
     {
       "Method": "Final score",
-      "Comparisons": 17089,
+      "Comparisons": 14881,
       "Reversals": 0,
       "Max increase": 0.0,
       "Post-cap change": 0.0
     }
   ],
-  "changes": [
-    "train-only facility shape curves",
-    "source hashes",
-    "merge key and row validation",
-    "explicit missing facilities",
-    "relative paths in public copies"
-  ],
-  "data_integration_prose_revision": {
-    "markdown_characters_before": 1491,
-    "markdown_characters_after": 500,
-    "unchanged_code_cells": 5,
-    "saved_outputs_unchanged": true,
-    "calculation_rerun": false,
-    "local_links_valid": true,
-    "scope": "markdown only; original calculations and execution results retained"
-  }
+  "supersedes": "2026-11-05 research based on shifted measurement columns",
+  "training_cohort": "notebooks/data/score_research.provenance.json"
 }
