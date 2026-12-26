@@ -1,6 +1,27 @@
 # SafeNight
 
-**똑같이 어둡고 조용한 두 길에서 사람은 얼마나 다르게 느낄까?** SafeNight는 서울의 야간 보행 환경을 센서와 주변 시설로 점수화하고, 그 점수가 사람들이 느끼는 안심 정도와 얼마나 가까운지 알아보는 연구다.
+밤에 걸어갈 길을 미리 검색했을 때, 지도에 표시된 밝기는 내가 서게 될 곳의 밝기와 얼마나 가까울까? SafeNight는 서울시 S-DoT의 조도·소음 기록을 지도에 연결하고, **측정한 위치와 시각**을 점수와 함께 보여 주는 프로젝트다.
+
+[지도 시연 영상](docs/assets/safenight-demo.mp4) · [수집·저장 구조](docs/database-structure.md) · [사람 수 인식 실행](notebooks/people_count/README.md) · [제작 과정과 기여](docs/project-achievements.md)
+
+잠실역 검색 시연에서 가장 가까운 센서는 역에서 **304m** 떨어져 있었다. 그래서 화면에 주변 센서 수와 최근 관측 시각, 가장 가까운 센서까지의 거리를 표시했다. 센서와 사용자가 선택한 지점 사이의 거리를 확인해야 숫자를 해석할 수 있다.
+
+## 야간 영상에서 사람 수를 얼마나 정확히 셀 수 있을까?
+
+CCTV 설치 기록으로는 그 순간 화면에 몇 명이 보였는지 알 수 없었다. 초기 제출 이후 공개 야간 영상으로 사람 수 인식을 시험했다. 작은 사람을 놓치는 문제를 줄이기 위해 같은 YOLOX-Tiny 모델로 전체 화면을 본 뒤 네 부분을 확대해 추가로 검사했다.
+
+| 두 영상의 화면당 평균 절대 오차 | 전체 화면만 | 확대 영역 추가 |
+|---|---:|---:|
+| [고정 카메라 · 175장](notebooks/people_count/examples/MOT17-04.csv) | 30.30명 | 17.65명 |
+| [이동 카메라 · 109장](notebooks/people_count/examples/MOT17-10.csv) | 10.90명 | 5.85명 |
+
+![두 야간 영상에서 초마다 평균을 낸 화면당 인원과 공식 주석 비교](notebooks/people_count/examples/counts.svg)
+
+확대 후에도 **284장 중 283장**에서 공개 주석보다 적게 셌다. 이 때문에 검출 결과는 화면 단위 실험으로 남겼다. 서울 실시간 CCTV에 연결하거나 지도 점수에 반영하지 않았다.
+
+[두 방식의 차이와 검증 방법](notebooks/people_count/README.md) · [Python 코드](notebooks/people_count/count.py) · [원자료 MOT17](https://motchallenge.net/data/MOT17/)
+
+## 조도와 소음이 같은 두 지점의 점수가 달라진 이유
 
 [![서울 센서 652곳에서 두 지점을 골랐다. 평균 조도 2 lux, 소음 42 dB로 같지만 산식 점수는 91.74점과 66.74점이다. 지도 모델은 두 곳 모두 84.02점으로 추정한다.](docs/assets/same-inputs.png)](docs/assets/same-inputs.png)
 
