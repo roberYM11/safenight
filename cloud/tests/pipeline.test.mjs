@@ -161,18 +161,47 @@ test('freezes external labels and blocks a candidate lacking independent validat
   assert.equal((await context.call(changed)).value.error, 'target_revision_requires_new_definition');
 }));
 
+async function approveFixture(context, score) {
+  const rows = (await context.db.prepare('SELECT payload_json FROM feature_snapshots').all()).results.map(row => ({ feature: JSON.parse(row.payload_json) }));
+  const candidate = constantCandidate({ rows, id: '0'.repeat(64) }, score), meta = JSON.parse(candidate.manifest_text);
+  const key = `models/${meta.artifact_sha256}.json`; await context.bucket.put(key, candidate.model_text);
+  await context.db.prepare(`INSERT INTO model_artifacts(version,origin,feature_version,target_version,object_key,digest,manifest_json,approval_status,approved_by,approved_at,created_at)
+    VALUES(?,'bundled','environment-v1','fixture',?,?,?,'approved','fixture',?,?)`).bind(meta.version, key, meta.artifact_sha256, candidate.manifest_text, now.toISOString(), now.toISOString()).run();
+  return { candidate, meta, key };
+}
+
+test('reloads the approved artifact before switching even when it was cached', () => usingPipeline(async context => {
+  await setup(context, 3);
+  const { candidate, meta, key } = await approveFixture(context, 55);
+  const registry = new ModelRegistry(context.db, context.bucket);
+  await registry.version(meta.version);
+  const activate = () => registry.activate(meta.version, 1, 'fixture', 'check reload', now);
+  // A previously readable artifact can disappear or change after approval.
+  await context.bucket.delete(key);
+  await assert.rejects(activate, /object_missing/);
+  await context.bucket.put(key, '{}');
+  await assert.rejects(activate, /object_digest_mismatch/);
+  await context.bucket.put(key, candidate.model_text);
+  await context.db.prepare('UPDATE model_artifacts SET manifest_json=? WHERE version=?')
+    .bind(JSON.stringify({ ...meta, training_sensors: 1 }), meta.version).run();
+  await assert.rejects(activate, /manifest_count_mismatch/);
+  // A readable bundle for a different version must not be activated either.
+  await context.db.prepare('UPDATE model_artifacts SET object_key=?,digest=?,manifest_json=? WHERE version=?')
+    .bind(`models/${manifest.artifact_sha256}.json`, manifest.artifact_sha256, manifestText, meta.version).run();
+  await assert.rejects(activate, /model_version_mismatch/);
+  // Neither the pointer, activation history nor the re-score queue should change.
+  const active = await registry.active();
+  assert.equal(active.generation, 1);
+  assert.equal(active.bundle.metadata.version, manifest.version);
+  assert.equal((await context.db.prepare('SELECT COUNT(*) n FROM model_activations').first()).n, 1);
+  assert.equal((await context.db.prepare('SELECT COUNT(*) n FROM derivation_jobs WHERE model_version=?').bind(meta.version).first()).n, 0);
+}));
+
 test('serializes concurrent model switches and retains a new rollback generation', () => usingPipeline(async context => {
   // Given: two separately approved fixture artifacts and generation one.
   await setup(context, 3);
-  const rows = (await context.db.prepare('SELECT payload_json FROM feature_snapshots').all()).results.map(row => ({ feature: JSON.parse(row.payload_json) }));
   const registry = new ModelRegistry(context.db, context.bucket), versions = [];
-  for (const score of [55, 65]) {
-    const candidate = constantCandidate({ rows, id: '0'.repeat(64) }, score), meta = JSON.parse(candidate.manifest_text);
-    const key = `models/${meta.artifact_sha256}.json`; await context.bucket.put(key, candidate.model_text);
-    await context.db.prepare(`INSERT INTO model_artifacts(version,origin,feature_version,target_version,object_key,digest,manifest_json,approval_status,approved_by,approved_at,created_at)
-      VALUES(?,'bundled','environment-v1','fixture',?,?,?,'approved','fixture',?,?)`).bind(meta.version, key, meta.artifact_sha256, candidate.manifest_text, now.toISOString(), now.toISOString()).run();
-    versions.push(meta.version);
-  }
+  for (const score of [55, 65]) versions.push((await approveFixture(context, score)).meta.version);
   // When: both operators replace the same expected generation.
   const switched = await Promise.allSettled(versions.map(version => registry.activate(version, 1, 'fixture', 'race', now)));
   // Then: exactly one wins, and rollback appends an event.

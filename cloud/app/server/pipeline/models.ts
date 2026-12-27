@@ -4,6 +4,7 @@ import type { Bundle } from '../forest.ts';
 import { PipelineError, readBytes } from './objects.ts';
 
 const selected = z.object({ name: z.string(), generation: z.number().int(), model_version: z.string(), object_key: z.string(), digest: z.string(), manifest_json: z.string(), approval_status: z.string() });
+type StoredArtifact = Pick<z.infer<typeof selected>, 'model_version' | 'object_key' | 'digest' | 'manifest_json'>;
 export type ActiveModel = { readonly generation: number; readonly bundle: Bundle };
 // Bounded cache for immutable artifacts only. Active pointers and approval are always read again.
 const verifiedModels = new WeakMap<R2Bucket, Map<string, Promise<Bundle>>>();
@@ -24,13 +25,15 @@ export class ModelRegistry {
     return { generation: row.generation, bundle };
   }
 
-  private async loadArtifact(row: { readonly model_version: string; readonly object_key: string; readonly digest: string; readonly manifest_json: string }): Promise<Bundle> {
+  private async loadArtifact(row: StoredArtifact, options: { reload?: boolean } = {}): Promise<Bundle> {
     const cache = verifiedModels.get(this.bucket) ?? new Map<string, Promise<Bundle>>();
     verifiedModels.set(this.bucket, cache);
     const key = `${row.model_version}:${row.digest}`;
     const prior = cache.get(key);
-    if (prior) return prior;
+    if (prior && !options.reload) return prior;
     const loading = readBytes(this.bucket, row.object_key, row.digest).then(bytes => loadBundle(new TextDecoder().decode(bytes), row.manifest_json));
+    // A failed preflight must never displace a working cached bundle.
+    if (options.reload && (await loading).metadata.version !== row.model_version) throw new PipelineError('model_version_mismatch');
     cache.set(key, loading);
     if (cache.size > 3) { const oldest = cache.keys().next().value; if (oldest) cache.delete(oldest); }
     try { return await loading; }
@@ -39,7 +42,7 @@ export class ModelRegistry {
 
   async version(version: string): Promise<Bundle> {
     const row = await this.db.prepare("SELECT version AS model_version,object_key,digest,manifest_json FROM model_artifacts WHERE version=? AND approval_status='approved'")
-      .bind(version).first<{ model_version: string; object_key: string; digest: string; manifest_json: string }>();
+      .bind(version).first<StoredArtifact>();
     if (!row) throw new PipelineError('model_not_approved');
     return this.loadArtifact(row);
   }
@@ -77,7 +80,8 @@ export class ModelRegistry {
 
   /** CAS, audit event and re-score outbox are committed together. Rollback uses a new generation. */
   async activate(version: string, expectedGeneration: number, actor: string, reason: string, now: Date): Promise<void> {
-    const candidate = await this.db.prepare("SELECT origin,approval_status FROM model_artifacts WHERE version=?").bind(version).first<{ origin: string; approval_status: string }>();
+    const candidate = await this.db.prepare(`SELECT version AS model_version,origin,approval_status,object_key,digest,manifest_json
+      FROM model_artifacts WHERE version=?`).bind(version).first<StoredArtifact & { origin: string; approval_status: string }>();
     if (!candidate || candidate.approval_status !== 'approved') throw new PipelineError('model_not_approved');
     const generation = expectedGeneration + 1;
     const priorActivation = await this.db.prepare('SELECT 1 FROM model_activations WHERE model_version=? LIMIT 1').bind(version).first();
@@ -88,13 +92,16 @@ export class ModelRegistry {
       if (!report.success) throw new PipelineError('model_quality_gate_failed');
       evaluatedIncumbent = report.data.incumbent_version;
     }
+    // Registration and activation may be days apart. Re-read R2 even on rollback.
+    await this.loadArtifact(candidate, { reload: true });
     const guard = `model:${crypto.randomUUID()}`;
     const stamp = now.toISOString();
     try {
       await this.db.batch([
         this.db.prepare(`INSERT INTO operation_guards(id,ok) SELECT ?,CASE WHEN COALESCE((SELECT generation FROM active_models WHERE name='environment'),0)=?
-          AND EXISTS(SELECT 1 FROM model_artifacts WHERE version=? AND approval_status='approved')
-          AND (? IS NULL OR (SELECT model_version FROM active_models WHERE name='environment')=?) THEN 1 ELSE 0 END`).bind(guard, expectedGeneration, version, evaluatedIncumbent, evaluatedIncumbent),
+          AND EXISTS(SELECT 1 FROM model_artifacts WHERE version=? AND approval_status='approved' AND object_key=? AND digest=? AND manifest_json=?)
+          AND (? IS NULL OR (SELECT model_version FROM active_models WHERE name='environment')=?) THEN 1 ELSE 0 END`)
+          .bind(guard, expectedGeneration, version, candidate.object_key, candidate.digest, candidate.manifest_json, evaluatedIncumbent, evaluatedIncumbent),
         this.db.prepare(`INSERT INTO model_activations(name,generation,model_version,previous_version,reason,activated_by,activated_at)
           SELECT 'environment',?,?,(SELECT model_version FROM active_models WHERE name='environment'),?,?,?`).bind(generation, version, reason, actor, stamp),
         this.db.prepare(`INSERT INTO active_models(name,generation,model_version) VALUES('environment',?,?)
