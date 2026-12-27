@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="786" viewBox="0 0 840 786" role="img" aria-labelledby="title desc" lang="ko">
+  <title id="title">SafeNight에서 관측값이 지도에 표시되기까지</title>
+  <desc id="desc">서울 센서 관측 3,230건에서 평균 조도와 평균 소음을 입력으로, 시설까지 반영한 식의 점수를 목표로 삼아 랜덤 포레스트를 학습한다. 새 관측마다 센서별 점수를 구한 뒤 검색 위치에서 가까운 센서의 점수를 거리 가중 평균한다. 시설과 인구는 별도로 표시한다. 공개 영상을 이용한 인원 검출은 지도와 분리되어 있다.</desc>
+  <style>
+    svg { color: #111; }
+    text { fill: currentColor; text-anchor: middle; font-family: Arial, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif; font-size: 22px; }
+    .main { font-size: 28px; font-weight: 700; }
+    .side { font-size: 25px; font-weight: 600; }
+    .line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    @media (prefers-color-scheme: dark) { svg { color: #f0f3f6; } }
+  </style>
+  <text class="main" x="420" y="34">센서 관측 · 위치 · 주변 시설 기록</text>
+  <text x="420" y="69">3,713건에서 조도 누락 94건, 좌표 오류 11건, 중복 378건 제외</text>
+  <path class="line" d="M420 84V104m-7-8 7 8 7-8"/>
+  <g transform="translate(0 104)">
+  <text class="main" x="420" y="36">서울 센서 652곳의 관측 3,230건</text>
+  <path class="line" d="M420 53V67H200V91m-7-8 7 8 7-8M420 67H640V91m-7-8 7 8 7-8"/>
+  <text class="side" x="200" y="126">모델에 넣는 값 X</text>
+  <text x="200" y="159">평균 조도와 평균 소음</text>
+  <text class="side" x="640" y="126">모델이 맞힐 점수 y</text>
+  <text x="640" y="159">조도·소음·시설로 계산한 환경점수</text>
+  <path class="line" d="M200 177V198H640V177M420 198V222m-7-8 7 8 7-8"/>
+  <text class="main" x="420" y="261">랜덤 포레스트 학습</text>
+  <text x="420" y="294">521곳에서 학습해 131곳에서 평가한 뒤 전체 자료로 다시 학습</text>
+  <path class="line" d="M420 311V351m-7-8 7 8 7-8"/>
+  <text class="side" x="124" y="369">새로 받은 관측</text>
+  <text x="124" y="401">조도·소음 평균</text>
+  <path class="line" d="M226 380H286m-8-7 8 7-8 7"/>
+  <text class="main" x="420" y="388">센서별 점수 추정</text>
+  <path class="line" d="M420 407V453m-7-8 7 8 7-8"/>
+  <text class="side" x="124" y="472">검색한 위치</text>
+  <text x="124" y="504">위도와 경도</text>
+  <path class="line" d="M226 482H267m-8-7 8 7-8 7"/>
+  <text class="main" x="420" y="479">거리 가중 평균</text>
+  <text x="420" y="512">반경 1.5 km 안의 최대 8곳</text>
+  <path class="line" d="M559 482H605m-8-7 8 7-8 7"/>
+  <text class="main" x="720" y="477">장소 점수</text>
+  <text x="720" y="511">지도에 표시</text>
+  <text x="420" y="562">주변 시설과 구역 인구는 지도에서 별도로 조회</text>
+  <path class="line" d="M22 593H818" opacity=".4"/>
+  <text class="side" x="126" y="638">공개 야간 영상</text>
+  <text x="126" y="670">별도 실험</text>
+  <path class="line" d="M226 640H277m-8-7 8 7-8 7M562 640H613m-8-7 8 7-8 7"/>
+  <text class="side" x="420" y="638">YOLOX-Tiny</text>
+  <text x="420" y="670">전체와 확대 화면 검사</text>
+  <text class="side" x="720" y="638">화면별 인원</text>
+  <text x="720" y="670">중복 검출 제거</text>
+  </g>
+</svg>
