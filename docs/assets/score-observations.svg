@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="374" viewBox="0 0 740 374" role="img" aria-labelledby="title desc">
+<title id="title">평균 조도 2 lx, 평균 소음 42 dB인 일곱 곳의 관측 12건</title>
+<desc id="desc">점은 시설을 반영한 환경점수, 점선은 지도 모형의 추정값 84.02점이다. 검은 점은 0시 7분에 소음 범위와 조명 기록까지 같았던 두 지점이다. CCTV 기록이 2건인 관측은 없다.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="21" fill="black" text-anchor="middle">
+<text x="10" y="29" text-anchor="start" font-weight="600">환경점수(점)</text>
+<path d="M65 50V288H720" stroke="black" stroke-width="1.7" fill="none"/>
+<path d="M58 288.0h7" stroke="black" stroke-width="1.5"/>
+<text x="48" y="295.0" text-anchor="end">60</text>
+<path d="M58 230.0h7" stroke="black" stroke-width="1.5"/>
+<text x="48" y="237.0" text-anchor="end">70</text>
+<path d="M58 172.0h7" stroke="black" stroke-width="1.5"/>
+<text x="48" y="179.0" text-anchor="end">80</text>
+<path d="M58 114.0h7" stroke="black" stroke-width="1.5"/>
+<text x="48" y="121.0" text-anchor="end">90</text>
+<path d="M58 56.0h7" stroke="black" stroke-width="1.5"/>
+<text x="48" y="63.0" text-anchor="end">100</text>
+<path d="M66 148.69H720" stroke="black" stroke-width="2.4" stroke-dasharray="10 7"/>
+<text x="87" y="133.69" text-anchor="start" font-weight="600">지도 모형의 추정값 84.02점</text>
+<path d="M117 288v7" stroke="black" stroke-width="1.5"/>
+<text x="117" y="322">0건</text>
+<circle cx="117" cy="248.92" r="6.8" fill="black" stroke="black" stroke-width="2.4"><title>CCTV 0건, 66.74점</title></circle>
+<text x="134" y="255.92" text-anchor="start" font-weight="700">66.74</text>
+<path d="M227 288v7" stroke="black" stroke-width="1.5"/>
+<text x="227" y="322">1건</text>
+<circle cx="198.5" cy="211.63" r="6.8" fill="white" stroke="black" stroke-width="2.4"><title>CCTV 1건, 73.17점</title></circle>
+<circle cx="217.5" cy="209.91" r="6.8" fill="white" stroke="black" stroke-width="2.4"><title>CCTV 1건, 73.46점</title></circle>
+<circle cx="236.5" cy="192.37" r="6.8" fill="white" stroke="black" stroke-width="2.4"><title>CCTV 1건, 76.49점</title></circle>
+<circle cx="255.5" cy="192.37" r="6.8" fill="white" stroke="black" stroke-width="2.4"><title>CCTV 1건, 76.49점</title></circle>
+<path d="M337 288v7" stroke="black" stroke-width="1.5"/>
+<text x="337" y="322">2건</text>
+<path d="M447 288v7" stroke="black" stroke-width="1.5"/>
+<text x="447" y="322">3건</text>
+<circle cx="437.5" cy="148.52" r="6.8" fill="white" stroke="black" stroke-width="2.4"><title>CCTV 3건, 84.05점</title></circle>
+<circle cx="456.5" cy="147.83" r="6.8" fill="white" stroke="black" stroke-width="2.4"><title>CCTV 3건, 84.17점</title></circle>
+<path d="M557 288v7" stroke="black" stroke-width="1.5"/>
+<text x="557" y="322">4건</text>
+<circle cx="557" cy="103.92" r="6.8" fill="black" stroke="black" stroke-width="2.4"><title>CCTV 4건, 91.74점</title></circle>
+<text x="540" y="110.92" text-anchor="end" font-weight="700">91.74</text>
+<circle cx="538" cy="82.24" r="6.8" fill="white" stroke="black" stroke-width="2.4"><title>CCTV 4건, 95.48점</title></circle>
+<circle cx="557" cy="82.24" r="6.8" fill="white" stroke="black" stroke-width="2.4"><title>CCTV 4건, 95.48점</title></circle>
+<circle cx="576" cy="81.20" r="6.8" fill="white" stroke="black" stroke-width="2.4"><title>CCTV 4건, 95.65점</title></circle>
+<text x="576" y="64.20">95.65</text>
+<path d="M667 288v7" stroke="black" stroke-width="1.5"/>
+<text x="667" y="322">5건</text>
+<circle cx="667" cy="112.62" r="6.8" fill="white" stroke="black" stroke-width="2.4"><title>CCTV 5건, 90.24점</title></circle>
+<text x="393" y="362" font-size="22" font-weight="600">센서 반경 25 m 안의 CCTV 설치 기록 수</text>
+</g>
+</svg>
