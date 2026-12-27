@@ -24,14 +24,16 @@
 
 한번은 마지막 페이지를 저장한 직후 수집을 중단했다가 다시 실행했더니 존재하지 않는 다음 페이지를 요청했다. 저장한 행 수와 전체 행 수가 같으면 수집을 마치도록 고치고 [중단 후 재개 시험](../cloud/tests/cloud-store.test.mjs)을 추가했다.
 
-[수집부터 지도 표시까지 한눈에 보기](assets/pipeline-collection.png)　 [모델 학습과 교체 과정](assets/pipeline-training.png)
+[Fig. 1　수집과 조회 원본](assets/pipeline-collection.png)　 [Fig. 2　학습과 모델 교체 원본](assets/pipeline-training.png)
 
 ## 코드와 분석 기록
 
-- **웹 지도** — [클라우드 지도](../cloud/README.md), [로컬 Python 서버](../backend/README.md), [로컬 React 화면](../work/safenight/README.md)
-- **데이터** — [서울시 공개 자료와 기준일](data-sources.md), [수집과 저장 구조](database-structure.md), [센서 위치 병합](../notebooks/safenight-data-integration.ipynb)
-- **모델** — [변수별 비교 코드](../scripts/compare_map_inputs.py), [점수 보정 노트북](../notebooks/safenight-pdp-score-research.ipynb), [모델 검증과 교체](model-replacement.md)
-- **야간 영상** — [검출 방법과 실행 순서](../notebooks/people_count/README.md), [공개 영상 평가 코드](../notebooks/people_count/verify.py)
+[두 그림의 단계별 설명](database-structure.md) · [연구 폴더 안내](../research/README.md) · [제출용 실적 설명서](reports/SafeNight_실적설명서.pdf)
+
+- **웹 지도** — [클라우드 지도](../cloud/README.md), [로컬 Python 서버](../backend/README.md), [로컬 React 화면](../frontend/README.md)
+- **데이터** — [서울시 공개 자료와 기준일](data-sources.md), [수집과 저장 구조](database-structure.md), [센서 위치 병합](../research/preprocessing/safenight-data-integration.ipynb)
+- **모델** — [변수별 비교 코드](../research/scoring/compare_map_inputs.py), [점수 보정 노트북](../research/scoring/safenight-pdp-score-research.ipynb), [모델 검증과 교체](model-replacement.md)
+- **야간 영상** — [검출 방법과 실행 순서](../research/people_count/README.md), [공개 영상 평가 코드](../research/people_count/verify.py)
 
 [제작 당시 실적 설명서](project-achievements.md)는 2026년 11월 4일 기준이다. 이후 추가한 영상 분석은 별도로 실행한다. [체감 안전도 연구](perception-study.md)는 응답을 확보했을 때 사용할 실험 설계로, 공개 자료에 연결된 [평가 응답은 0건](evidence/perception-status.json)이다.
 

@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-# Run with Python 3.11+ or uv run notebooks/prepare_score_research.py [original-source-directory]
+# Run with Python 3.11+ or uv run research/preprocessing/prepare_score_research.py [original-source-directory]
 """Rebuild the 2025 research cohort, checking every row against the map snapshot."""
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from typing import TYPE_CHECKING, Final, TypedDict
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Mapping
 
-DATA: Final = Path(__file__).resolve().parent / "data"
+DATA: Final = Path(__file__).resolve().parents[1] / "data"
 PROXY: Final = DATA.parents[1] / "backend/data/training/environment_proxy.csv"
 MEASUREMENTS: Final = (
     "조도 최대(lux)",

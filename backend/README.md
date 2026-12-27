@@ -2,7 +2,7 @@
 
 S-DoT 환경 관측과 공개 센서 위치를 수집·보존하고 모델 추론 API를 제공하는 Python 서버입니다. 기본 배포 경로는 [Sites 클라우드 실행본](../cloud/README.md)이며, 이 폴더는 개발·재현을 위한 PostgreSQL 기반 구현입니다. Docker 없이 실행합니다.
 
-이 로컬 서버는 S-DoT를 수집하며 CCTV 영상용 키는 필요하지 않습니다. [클라우드 지도](../cloud/README.md)는 송파구와 서초구의 공개 시설 설치 기록을 따로 표시합니다. [사람 수 인식 실험](../notebooks/people_count/README.md)은 공개 영상 파일을 사용하며 두 서버와 독립적으로 실행합니다.
+이 로컬 서버는 S-DoT를 수집하며 CCTV 영상용 키는 필요하지 않습니다. [클라우드 지도](../cloud/README.md)는 송파구와 서초구의 공개 시설 설치 기록을 따로 표시합니다. [사람 수 인식 실험](../research/people_count/README.md)은 공개 영상 파일을 사용하며 두 서버와 독립적으로 실행합니다.
 
 ## 실행
 
@@ -32,7 +32,7 @@ uv run scripts/train_random_forest.py
 uv run safenight serve
 ```
 
-날짜는 원천 제공 기간 안의 날짜로 바꿉니다. `SAFENIGHT_MODEL_BUNDLE_DIR`는 모델 폴더, `SAFENIGHT_WEB_DIST`는 별도로 빌드한 로컬 화면 폴더입니다. 기본 화면 경로는 `../work/safenight/dist`입니다.
+날짜는 원천 제공 기간 안의 날짜로 바꿉니다. `SAFENIGHT_MODEL_BUNDLE_DIR`는 모델 폴더, `SAFENIGHT_WEB_DIST`는 별도로 빌드한 로컬 화면 폴더입니다. 예시 환경 파일은 `../frontend/dist`를 지정합니다. 화면을 함께 제공하려면 먼저 [로컬 화면](../frontend/README.md)을 빌드합니다.
 
 ## 수집과 저장
 

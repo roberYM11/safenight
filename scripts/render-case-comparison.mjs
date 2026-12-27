@@ -11,7 +11,7 @@ const model = await loadBundle(
 );
 
 // The corrected numerical snapshot has no quoted fields.
-const snapshot = await read('notebooks/data/score_research.csv');
+const snapshot = await read('research/data/score_research.csv');
 assert.ok(!snapshot.includes('"'), 'Expected the unquoted research snapshot');
 const [header, ...lines] = snapshot.trimEnd().split(/\r?\n/).map(line => line.split(','));
 const when = '2025-10-12_00:07:00';

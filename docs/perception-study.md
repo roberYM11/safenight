@@ -11,26 +11,26 @@
 [저장소 루트](../README.md)에서 실행한다. Python은 3.12로 지정하고, 라이브러리는 [백엔드 잠금 파일](../backend/uv.lock)에 맞춘다. 운영 DB나 API 키는 필요 없다.
 
 ```sh
-uv run --project backend --python 3.12 --locked python notebooks/perceived_safety.py
+uv run --project backend --python 3.12 --locked python -m research.perception.perceived_safety
 ```
 
-기본 관측 파일은 2025년 10월 12일의 [교정 자료](../notebooks/data/score_research.csv)다. 원본과 동일한지 [기록된 해시](../notebooks/data/score_research.provenance.json)로 확인한다. 기존 `safety_index` 열은 입력과 정답에서 모두 제외한다. 산식 S와 소음 변동값을 원래 측정치로 다시 계산한다.
+기본 관측 파일은 2025년 10월 12일의 [교정 자료](../research/data/score_research.csv)다. 원본과 동일한지 [기록된 해시](../research/data/score_research.provenance.json)로 확인한다. 기존 `safety_index` 열은 입력과 정답에서 모두 제외한다. 산식 S와 소음 변동값을 원래 측정치로 다시 계산한다.
 
-기본 응답 파일은 열 이름만 든 [빈 양식](../notebooks/data/templates/ratings.csv)이다. [저장된 실행 결과](evidence/perception-status.json)에는 관측 3,230건, 위치 652곳, 독립 응답 0건과 `metrics: null`이 기록돼 있다. 빈 양식으로는 어떤 모델도 학습하지 않는다.
+기본 응답 파일은 열 이름만 든 [빈 양식](../research/data/templates/ratings.csv)이다. [저장된 실행 결과](evidence/perception-status.json)에는 관측 3,230건, 위치 652곳, 독립 응답 0건과 `metrics: null`이 기록돼 있다. 빈 양식으로는 어떤 모델도 학습하지 않는다.
 
 ## 2. 같은 장소와 시각을 가리키는 두 표를 준비한다
 
 ```sh
-mkdir -p notebooks/private
-cp -n notebooks/data/templates/observations.csv notebooks/private/observations.csv
-cp -n notebooks/data/templates/ratings.csv notebooks/private/ratings.csv
+mkdir -p research/private
+cp -n research/data/templates/observations.csv research/private/observations.csv
+cp -n research/data/templates/ratings.csv research/private/ratings.csv
 ```
 
-`notebooks/private/`는 Git에서 제외했다. 응답자 실명, 연락처, 사진 파일은 이 실험에 필요하지 않다. 원본 응답을 공개 저장소에 올리지 않는다.
+`research/private/`는 Git에서 제외했다. 응답자 실명, 연락처, 사진 파일은 이 실험에 필요하지 않다. 원본 응답을 공개 저장소에 올리지 않는다.
 
 ### 관측 표
 
-[observations.csv](../notebooks/data/templates/observations.csv)의 한 행에는 센서 ID, 한국 시각, 위도·경도, 조도와 소음의 최대·평균·최소, 반경 25m 안의 시설 세 종류가 필요하다.
+[observations.csv](../research/data/templates/observations.csv)의 한 행에는 센서 ID, 한국 시각, 위도·경도, 조도와 소음의 최대·평균·최소, 반경 25m 안의 시설 세 종류가 필요하다.
 
 - 관측 시각은 한국 시각 기준 `2025-10-12_00:07:00` 또는 시간대가 있는 `2025-10-12T00:07:00+09:00`처럼 초까지 기록한다. 시간대가 없으면 한국 시각으로 읽는다. 22·23·00·01·02시 자료를 사용한다.
 - 평균은 최소와 최대 사이여야 한다. 시설 수는 음수가 아닌 정수다. 조사하지 않은 시설을 0으로 적지 않는다. 빠진 값은 확인한 뒤 사용한다.
@@ -60,7 +60,7 @@ cp -n notebooks/data/templates/ratings.csv notebooks/private/ratings.csv
 
 0점은 매우 불안함, 50점은 중간, 100점은 매우 안심됨으로 안내한다. 사진의 노출과 구도는 가능한 한 일정하게 맞춘다. 사진에는 실제 소리가 담기지 않으므로 사진 실험에서 얻은 소음 변수의 효과는 신중하게 해석한다.
 
-[ratings.csv](../notebooks/data/templates/ratings.csv)에 한 사람의 한 장면 평가를 한 행씩 기록한다.
+[ratings.csv](../research/data/templates/ratings.csv)에 한 사람의 한 장면 평가를 한 행씩 기록한다.
 
 | 열 | 넣을 값 |
 |---|---|
@@ -77,10 +77,10 @@ cp -n notebooks/data/templates/ratings.csv notebooks/private/ratings.csv
 ## 3. 평가용 장소를 분리하고 세 방법을 비교한다
 
 ```sh
-uv run --project backend --python 3.12 --locked python notebooks/perceived_safety.py \
-  --observations notebooks/private/observations.csv \
-  --ratings notebooks/private/ratings.csv \
-  --out notebooks/private/run-01
+uv run --project backend --python 3.12 --locked python -m research.perception.perceived_safety \
+  --observations research/private/observations.csv \
+  --ratings research/private/ratings.csv \
+  --out research/private/run-01
 ```
 
 결과는 매번 새 폴더에 기록한다. 기존 폴더를 지정하면 이전 평가 결과와 섞이지 않도록 중단한다. 기본 관측 자료를 사용하는 경우 `--observations`를 생략한다.
@@ -115,10 +115,10 @@ uv run --project backend --python 3.12 --locked python notebooks/perceived_safet
 ## 5. 코드 검증
 
 ```sh
-uv run --project backend --python 3.12 --locked python -m pytest -q notebooks/test_prepare_score_research.py notebooks/test_perceived_safety.py
+uv run --project backend --python 3.12 --locked python -m pytest -q research/tests/test_prepare_score_research.py research/tests/test_perceived_safety.py
 ```
 
-[테스트](../notebooks/test_perceived_safety.py)는 저장소 관측에 실제 응답이 없을 때의 동작과 임시로 만든 작은 자료에서의 계산을 구분한다. 임시 응답은 입력 검사, 잔차 방향, 상한·하한, 위치 분리가 맞는지 확인하기 위해서만 사용한다.
+[테스트](../research/tests/test_perceived_safety.py)는 저장소 관측에 실제 응답이 없을 때의 동작과 임시로 만든 작은 자료에서의 계산을 구분한다. 임시 응답은 입력 검사, 잔차 방향, 상한·하한, 위치 분리가 맞는지 확인하기 위해서만 사용한다.
 
 ### README 그림 재현
 

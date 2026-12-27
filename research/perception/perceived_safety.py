@@ -16,8 +16,8 @@ from pydantic import BaseModel
 from safenight_backend.rf.sklearn_api import GroupKFold
 from safenight_backend.rf.training import forest
 
-from perception_inputs import InputError, Scene, SensorId, StudyData, load_study
-from prepare_score_research import DATA, digest
+from research.perception.perception_inputs import InputError, Scene, SensorId, StudyData, load_study
+from research.preprocessing.prepare_score_research import DATA, digest
 
 if TYPE_CHECKING:
     from collections.abc import Sequence

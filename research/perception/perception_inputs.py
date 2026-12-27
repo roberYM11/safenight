@@ -14,7 +14,7 @@ from typing import ClassVar, Final, Literal, NamedTuple, NewType
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from prepare_score_research import FACILITIES, MEASUREMENTS, OUTPUT, Observation
+from research.preprocessing.prepare_score_research import FACILITIES, MEASUREMENTS, OUTPUT, Observation
 
 STAMP: Final = re.compile(r"\d{4}-\d\d-\d\d[T_ ]\d\d:\d\d:\d\d(?:\.0+)?(?:Z|[+-]\d\d:\d\d)?")
 LAT_RANGE: Final = (33, 39)

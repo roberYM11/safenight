@@ -7,8 +7,8 @@ import json
 from typing import TYPE_CHECKING, Final
 
 import pytest
-from perceived_safety import run_study
-from prepare_score_research import DATA, FACILITIES, MEASUREMENTS
+from research.perception.perceived_safety import run_study
+from research.preprocessing.prepare_score_research import DATA, FACILITIES, MEASUREMENTS
 
 if TYPE_CHECKING:
     from pathlib import Path

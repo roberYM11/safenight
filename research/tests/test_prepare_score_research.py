@@ -7,7 +7,7 @@ import io
 from typing import TYPE_CHECKING, Final
 
 import pytest
-from prepare_score_research import (
+from research.preprocessing.prepare_score_research import (
     DATA,
     FACILITIES,
     INPUT,

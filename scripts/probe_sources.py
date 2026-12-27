@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = ["httpx2[http2,brotli,zstd]", "python-dotenv"]
 # ///
-# Run: uv run work/probe_sources.py
+# Run: uv run scripts/probe_sources.py
 """Probe only the authorized providers; never emit URLs or credential content."""
 
 import json

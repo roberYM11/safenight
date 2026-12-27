@@ -4,7 +4,7 @@
 
 작성자 신유민 · 정리 기준 2026년 11월 4일
 
-이 문서는 처음 제출한 서비스의 제작 기록입니다. 이후 진행한 [시설별 입력 비교](scoring-and-serving.md)와 [사람 수 인식 실험](../notebooks/people_count/README.md)은 별도로 정리했습니다.
+이 문서는 처음 제출한 서비스의 제작 기록입니다. 이후 진행한 [시설별 입력 비교](scoring-and-serving.md)와 [사람 수 인식 실험](../research/people_count/README.md)은 별도로 정리했습니다.
 
 ## 1. 제작 계기
 
@@ -83,6 +83,6 @@ SafeNight는 서울시 S-DoT의 조도·소음 관측을 센서 위치와 연결
 - [GitHub 구현 코드](https://github.com/roberYM11/safenight)
 - [원천 수집·저장·배포 검증 기록](../backend/VALIDATION.md)
 - [정기 수집 운영 절차](../cloud/public/CLOUD_OPERATIONS.md)
-- [제출용 PDF](../output/pdf/SafeNight_실적설명서.pdf)
+- [제출용 PDF](reports/SafeNight_실적설명서.pdf)
 
 기존 SafeNight_포트폴리오.pdf(2026년 10월, 6쪽)의 기획·데이터·구현·기여 기록과 현재 코드·검증 결과를 대조했습니다. 원본 PDF는 수정하지 않았고, 초기 시연용 대체값과 검증하지 않은 효과는 실적으로 옮기지 않았습니다.

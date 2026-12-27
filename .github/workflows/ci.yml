@@ -12,14 +12,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: work/safenight
+        working-directory: frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: work/safenight/package-lock.json
+          cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npm run build
@@ -47,6 +47,24 @@ jobs:
       - run: uv run ruff check .
       - run: uv run basedpyright
       - run: uv run pytest -q
+
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.11.28'
+          python-version: '3.12'
+      - name: Rebuild the corrected observations and reproduce the input comparison
+        run: |
+          uv run --python 3.12 research/preprocessing/prepare_score_research.py
+          uv run --project backend --locked python -m pytest -q research/tests
+          uv run --project backend --locked python research/scoring/compare_map_inputs.py
+          uv run --python 3.12 scripts/readme_figures.py
+          git diff --exit-code -- research/data docs/assets
+      - name: Check both notebooks against the recorded tables
+        run: uv run --python 3.11 --with-requirements research/requirements.txt python research/tests/run_notebooks.py
 
   cloud:
     runs-on: ubuntu-latest

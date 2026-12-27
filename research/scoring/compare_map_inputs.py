@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from safenight_backend.rf.training import forest
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 ALLOWED = {
     "조도 최대(lux)",
     "조도 평균(lux)",
@@ -28,7 +28,7 @@ def records(name):
 
 
 def compare():
-    data = records("notebooks/data/score_research.csv")
+    data = records("research/data/score_research.csv")
     reference = records("backend/data/training/environment_proxy.csv")
     manifest = json.loads(
         (ROOT / "cloud/app/server/data/manifest.json").read_text(encoding="utf-8")

@@ -6,9 +6,25 @@
 
 [![수집·조회 파이프라인](assets/pipeline-collection.png)](assets/pipeline-collection.png)
 
-수집 단계에서는 관측값이 정정되기 전의 기록, 시설 자료의 버전, 구역별 인구의 관측 시각을 보존한다. [수집·조회 ERD](#수집조회-erd)
+**Fig. 1　수집과 조회** · [원본 확대](assets/pipeline-collection.png) · [수집·조회 ERD](#수집조회-erd)
+
+그림의 화살표가 만나는 곳을 기준으로 코드를 따라갈 수 있다. ‘추가’는 설계 당시의 표시다. 아래 일정은 저장소에 설정된 한국 시각이며, 자료 제공 기관의 갱신 주기와 실행 성공 여부는 [기준일과 검증 기록](data-sources.md)에서 따로 확인한다.
+
+| 원본 그림의 출발점 | 저장과 처리 | 화면에서 읽는 경로 |
+|---|---|---|
+| 송파·서초 시설 CSV | [03시 15분 파일 확인](../.github/workflows/collect-facilities.yml) → 원본 묶음 검증 → D1에 버전, R2에 시설 자료 저장 | [주변 시설](../cloud/app/api/context/route.ts)과 장소 평가 응답 |
+| 서울 S-DoT API | [03시 수집](../.github/workflows/collect-sdot.yml) → 페이지 누락·정정 확인 → 관측 이력과 원문 보존 | [지도](../cloud/app/api/map/route.ts)와 [센서·장소 평가](../cloud/app/api/assessments/) |
+| 서울 센서 위치 XLSX | [02시 45분 변경 확인](../.github/workflows/sync-locations.yml) → 센서 번호와 측정 시각에 맞는 좌표 연결 | 관측값과 함께 [모델 입력](../cloud/app/server/pipeline/inputs.ts)에 연결 |
+| 서울 실시간 인구 API | [4시간 간격으로 구역 확인](../.github/workflows/collect-population.yml) 및 요청 시 조회 → 원문과 구역별 이력·캐시 보존 | [구역 인구](../cloud/app/api/population/route.ts) |
+| Photon과 OpenStreetMap | 검색한 장소의 좌표에 주변 관측을 연결한다. 지도 타일은 위치를 보여 주는 배경이다. | [장소 검색](../cloud/app/api/places/route.ts)과 [지도 화면](../cloud/app/safenight/) |
+
+D1의 관측·위치 버전이 달라지면 그 조합으로 입력을 다시 만든다. 시설과 인구는 검색 위치를 기준으로 별도로 조회한다.
 
 [![학습·모델 교체 파이프라인](assets/pipeline-training.png)](assets/pipeline-training.png)
+
+**Fig. 2　학습과 모델 교체** · [원본 확대](assets/pipeline-training.png)
+
+[예약 확인](../.github/workflows/train-model.yml) → [입력과 목표값 고정](../cloud/app/server/pipeline/datasets.ts) → [Python 학습](../backend/scripts/train_pipeline.py) → [검증](../cloud/app/server/pipeline/evaluation.ts) 순서다. 새 목표값이 없으면 학습을 보류하고, 검증에 미달하면 기존 모델을 유지한다.
 
 Python 학습 작업은 고정한 자료를 읽고 후보 모델을 만든다. Worker는 평가를 통과하고 운영 승인을 받은 버전으로 센서 점수를 다시 계산한다. [학습·예측 ERD](#학습예측-erd) · [실행 API](../cloud/app/server/pipeline/http.ts) · [센서 점수 재계산](../cloud/app/server/pipeline/derive.ts)
 
@@ -256,7 +272,7 @@ bootstrap 이후 지도·센서 조회는 활성 모델의 저장 결과를 읽�
 
 정기 학습은 후보 등록에서 끝난다. 평가를 통과한 후보만 운영자가 승인해 전환할 수 있다.
 
-`approve`는 평가 당시의 운영 모델이 아직 같은지 확인한다. `activate`는 예상 generation과 승인 상태를 batch 안에서 다시 검사하고, 전환 이력·활성 포인터·재계산 작업을 함께 기록한다. 같은 generation을 두 실행기가 교체하면 하나만 성공한다. 복귀도 새 generation을 만들며, 동일 모델로 돌아와도 이전 재계산 작업과 충돌하지 않는다. 요청은 한 번 읽은 모델 버전과 입력을 고정한다.
+`approve`는 평가 당시의 운영 모델이 아직 같은지 확인한다. `activate`는 저장된 모델을 캐시와 별개로 R2에서 다시 읽고 파일 해시·구조·버전을 확인한다. 읽기에 실패하면 현재 버전과 재계산 작업은 그대로 둔다. 성공하면 예상 generation과 승인 상태, 검증한 파일 정보가 유지되는지 batch 안에서 다시 검사하고, 전환 이력·활성 포인터·재계산 작업을 함께 기록한다. 같은 generation을 두 실행기가 교체하면 하나만 성공한다. 복귀도 새 generation을 만들며, 동일 모델로 돌아와도 이전 재계산 작업과 충돌하지 않는다. 요청은 한 번 읽은 모델 버전과 입력을 고정한다.
 
 ## 정기 실행과 시설·인구 경계
 

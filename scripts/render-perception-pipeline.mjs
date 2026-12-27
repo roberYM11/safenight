@@ -5,7 +5,7 @@ import { figure, root, format, mint, grey, white, amber, blue, violet, rule } fr
 
 const json = async path => JSON.parse(await readFile(root(path), 'utf8'));
 const data = await json('docs/evidence/perception-status.json');
-const source = await json('notebooks/data/score_research.provenance.json');
+const source = await json('research/data/score_research.provenance.json');
 assert.equal(source.output_sha256, data.observations_sha256);
 assert.equal(source.rows_out, data.observations);
 assert.equal(source.sensors, data.sites);

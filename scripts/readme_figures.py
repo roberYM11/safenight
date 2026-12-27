@@ -31,7 +31,7 @@ def map_score():
 
 
 def observations():
-    path = ROOT / "notebooks/data/score_research.csv"
+    path = ROOT / "research/data/score_research.csv"
     groups = defaultdict(list)
     sites = set()
     locations = {}

@@ -1,6 +1,6 @@
 # SafeNight 점수 계산
 
-[지도 시연과 계산 예시](README.md)　 [입력별 비교 코드](../scripts/compare_map_inputs.py)　 [프로젝트 첫 화면](../README.md)
+[지도 시연과 계산 예시](README.md)　 [입력별 비교 코드](../research/scoring/compare_map_inputs.py)　 [프로젝트 첫 화면](../README.md)
 
 ## 시설 기록을 확인할 수 있는데 지도에서는 왜 두 평균만 쓸까?
 
@@ -65,13 +65,13 @@ R_{\mathrm{new}}(x)
 
 $x_B$는 묶음 $B$에 속한 입력값이고, $\widetilde{P}_B(x_B)$는 해당 PDP 곡선에서 기준 평균을 뺀 기여분이다. $\alpha$는 절편, $w_B$는 묶음별 가중치다. 위험점수를 환경점수로 환산할 때는 $S_{\mathrm{new}}(x)=100-R_{\mathrm{new}}(x)$를 쓴다.
 
-원본 센서 자료의 열 밀림을 바로잡고 과거 시설 집계와 연결 가능한 [3,230건](../notebooks/data/score_research.provenance.json)을 사용했다. 390곳에서 학습하고 131곳에서 음수가 되지 않도록 계수를 맞춘 뒤, 겹치지 않는 131곳의 647건으로 평가했다. 지점별 비중을 같게 둔 평균절대오차는 RF 0.3575점, 보정한 점수 0.2870점이었다. 시설 제약만 적용한 단계에서는 오차가 0.4719점에서 0.4725점으로 증가했다. 보정 지점 131곳 중 가로등이 기록된 지점은 3곳뿐이었다. 가로등 계수 29.31을 시설의 실제 효과로 해석할 근거가 부족하다. [분석 노트북](../notebooks/safenight-pdp-score-research.ipynb) · [방법별 오차](notebook-results/results.csv)
+원본 센서 자료의 열 밀림을 바로잡고 과거 시설 집계와 연결 가능한 [3,230건](../research/data/score_research.provenance.json)을 사용했다. 390곳에서 학습하고 131곳에서 음수가 되지 않도록 계수를 맞춘 뒤, 겹치지 않는 131곳의 647건으로 평가했다. 지점별 비중을 같게 둔 평균절대오차는 RF 0.3575점, 보정한 점수 0.2870점이었다. 시설 제약만 적용한 단계에서는 오차가 0.4719점에서 0.4725점으로 증가했다. 보정 지점 131곳 중 가로등이 기록된 지점은 3곳뿐이었다. 가로등 계수 29.31을 시설의 실제 효과로 해석할 근거가 부족하다. [분석 노트북](../research/scoring/safenight-pdp-score-research.ipynb) · [방법별 오차](notebook-results/results.csv)
 
 자료 분할의 영향을 확인하기 위해 좌표 분리용 난수 두 개를 (42, 43)부터 (60, 61)까지 두 칸씩 바꿔 같은 실험을 10회 반복했다. RF 학습과 PDP 기준점 추출에 쓴 난수는 그대로 두었다. 보정식 오차가 8회 줄었고, 2회 늘었다. 모두 같은 날짜를 다시 나눈 결과다. [분할별 결과](evidence/research-splits.csv) · [노트북 검증 기록](evidence/notebook-qa.json)
 
 ## 같은 입력으로 다른 목표값이 나오는 이유
 
-[연구 CSV](../notebooks/data/score_research.csv)의 2025년 10월 12일 00시 07분 자료 두 건을 대조했다. 두 관측은 조도 평균이 2 lux이고 소음 최소·평균·최대는 40·42·44 dB다. 가로등 0건, 보안등 1건도 같다. 조도 최댓값은 3과 2로 다르지만 기존 산식은 조도 평균만 쓴다.
+[연구 CSV](../research/data/score_research.csv)의 2025년 10월 12일 00시 07분 자료 두 건을 대조했다. 두 관측은 조도 평균이 2 lux이고 소음 최소·평균·최대는 40·42·44 dB다. 가로등 0건, 보안등 1건도 같다. 조도 최댓값은 3과 2로 다르지만 기존 산식은 조도 평균만 쓴다.
 
 | 센서 | 원본 행 번호(0부터) | 25m 내 CCTV 기록 | 환경점수 S | 지도 RF에 두 평균을 넣은 값 |
 |---|---:|---:|---:|---:|
@@ -86,7 +86,7 @@ CCTV 기여분은 첫 행에서 0.25 × min(100, 25 × 4) = 25점이고 둘째 �
 
 ### 지도 모델의 입력을 바꾼 비교 실험
 
-[저장된 지도 모델의 분할](../cloud/app/server/data/manifest.json)에서 학습 센서 521곳 2,586행과 평가 센서 131곳 644행을 고정했다. [지도 학습 코드](../backend/src/safenight_backend/rf/training.py)의 `forest()`에 [복원된 10개 열](../notebooks/data/score_research.csv) 중 일부만 넣어 각각 새로 학습했다. 목표는 지도 자료의 소수 여섯 자리 환경점수다. 평가 관측마다 같은 비중을 줬다.
+[저장된 지도 모델의 분할](../cloud/app/server/data/manifest.json)에서 학습 센서 521곳 2,586행과 평가 센서 131곳 644행을 고정했다. [지도 학습 코드](../backend/src/safenight_backend/rf/training.py)의 `forest()`에 [복원된 10개 열](../research/data/score_research.csv) 중 일부만 넣어 각각 새로 학습했다. 목표는 지도 자료의 소수 여섯 자리 환경점수다. 평가 관측마다 같은 비중을 줬다.
 
 | 입력 | 평균절대오차(점) |
 |---|---:|
@@ -103,7 +103,7 @@ CCTV 기여분은 첫 행에서 0.25 × min(100, 25 × 4) = 25점이고 둘째 �
 저장소 최상위에서 다음 명령을 실행한다. 표에 있는 입력 조합을 읽고 학습용 센서 목록과 평가용 센서 목록을 고정해 다시 계산한다. 저장한 오차와 대조하며 모델 파일을 바꾸지 않는다.
 
 ```sh
-uv run --project backend --python 3.12 --locked python scripts/compare_map_inputs.py
+uv run --project backend --python 3.12 --locked python research/scoring/compare_map_inputs.py
 ```
 
 [두 지점의 계산 예시](assets/same-inputs.png)와 첫 화면의 그래프는 목적이 다르다. 첫 화면에서는 두 지점과 같은 평균 조도 2 lx, 평균 소음 42 dB를 기록한 **7곳의 12건 전체**를 표시했다. 같은 장소에서 다른 시각에 측정한 값도 포함한다. 가로 위치를 조금씩 벌린 점은 CCTV 기록 수가 같은 관측이다. 2건에 해당하는 관측은 없다.
