@@ -2,6 +2,7 @@
 
 import json
 import os
+import platform
 from pathlib import Path
 from runpy import run_path
 from shutil import copytree
@@ -42,13 +43,20 @@ def main():
 
         expected = ROOT / "docs/notebook-results"
         actual = working / "docs/notebook-results"
-        for name in ("merged_observations.csv", "results.csv", "constraints.csv"):
-            pd.testing.assert_frame_equal(
-                pd.read_csv(expected / name),
-                pd.read_csv(actual / name),
-                rtol=1e-6,
-                atol=1e-8,
-            )
+        pd.testing.assert_frame_equal(
+            pd.read_csv(expected / "merged_observations.csv"),
+            pd.read_csv(actual / "merged_observations.csv"),
+            check_exact=True,
+        )
+        linux = platform.system() == "Linux" and platform.machine() == "x86_64"
+        reference = expected / "linux-x86_64" if linux else expected
+        for name in ("results.csv", "constraints.csv"):
+            recorded = pd.read_csv(reference / name)
+            computed = pd.read_csv(actual / name)
+            # The Linux notebook prints these metrics to five decimals.
+            if linux:
+                computed = computed.round(5)
+            pd.testing.assert_frame_equal(recorded, computed, rtol=1e-6, atol=1e-8)
         assert json.loads((expected / "merge-quality.json").read_text()) == json.loads(
             (actual / "merge-quality.json").read_text()
         )

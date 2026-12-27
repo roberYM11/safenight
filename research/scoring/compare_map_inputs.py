@@ -2,6 +2,7 @@
 
 import csv
 import json
+import platform
 from pathlib import Path
 
 import numpy as np
@@ -61,6 +62,14 @@ def compare():
     if not comparisons:
         raise ValueError("The comparison table is empty")
     sizes = (int(sum(~held_out)), int(sum(held_out)))
+    # Keep the original table intact. The Linux refit is recorded separately.
+    saved_by_input = {row["inputs"]: float(row["MAE"]) for row in comparisons}
+    if platform.system() == "Linux" and platform.machine() == "x86_64":
+        recorded = records("docs/notebook-results/linux-x86_64/map-feature-comparison.csv")
+        linux = {row["inputs"]: float(row["MAE"]) for row in recorded}
+        if linux.keys() != saved_by_input.keys():
+            raise ValueError("Reference tables list different input sets")
+        saved_by_input = linux
     errors, expected = [], []
     for result in comparisons:
         if (int(result["train_rows"]), int(result["test_rows"])) != sizes:
@@ -77,16 +86,14 @@ def compare():
             model.fit(x[~held_out], y[~held_out])
             prediction = model.predict(x[held_out])
         error = np.mean(np.abs(y[held_out] - prediction))
-        saved = float(result["MAE"])
+        saved = saved_by_input[label]
         errors.append(error)
         expected.append(saved)
         print(f"{error:.6f}점  기록 {saved:.6f}점  {label}")
 
-    # A refit can differ slightly across machines. Check the displayed values
-    # as well as a tighter absolute bound on the full-precision estimates.
-    np.testing.assert_allclose(errors, expected, rtol=0, atol=0.001)
-    for result, error, saved in zip(comparisons, errors, expected, strict=True):
-        if f"{error:.2f}" != f"{saved:.2f}":
+    np.testing.assert_allclose(errors, expected, rtol=0, atol=0.00005)
+    for result, error in zip(comparisons, errors, strict=True):
+        if f"{error:.2f}" != f"{float(result['MAE']):.2f}":
             raise ValueError(f"README score changed for {result['inputs']}")
 
 

@@ -1,0 +1,6 @@
+Method,MAE,RMSE
+Original RF,0.36206,0.99036
+Single PDP sum,0.50109,1.22538
+Block PDP sum,0.46828,1.18417
+Shape constraints,0.46879,1.18422
+Final score,0.28904,0.80051
