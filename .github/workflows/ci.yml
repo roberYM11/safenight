@@ -64,6 +64,7 @@ jobs:
           uv run --python 3.12 scripts/readme_figures.py
           git diff --exit-code -- research/data docs/assets
       - name: Check both notebooks against the recorded tables
+        if: ${{ !cancelled() }}
         run: uv run --python 3.11 --with-requirements research/requirements.txt python research/tests/run_notebooks.py
 
   cloud:

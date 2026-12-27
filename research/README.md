@@ -35,6 +35,8 @@ uv run --project backend --python 3.12 --locked python -m pytest -q research/tes
 uv run --project backend --python 3.12 --locked python research/scoring/compare_map_inputs.py
 ```
 
+CSV는 최초 실험에서 얻은 값을 그대로 보관한다. 같은 센서로 다시 학습했을 때 조도·소음 관련 변수 일곱 개를 쓴 실험은 macOS에서 7.9743점, Linux에서 7.9745점이었다. 비교 코드는 두 값을 함께 출력하고, 저장값과의 차이가 0.001점 이내이며 소수 둘째 자리까지 반올림한 값도 같은지 확인한다. 전처리한 CSV는 원본과 바이트 단위로 대조한다.
+
 ## RF·PDP 점수 비교
 
 [RF·PDP 노트북](scoring/safenight-pdp-score-research.ipynb)은 2025년 10월 12일의 조도·소음·시설 기록으로 만든 환경점수를 얼마나 잘 재현하는지 비교한다. 이 실험에 쓰는 열 가지 입력 중 실제 지도 RF는 평균 조도와 평균 소음만 사용한다. 2026년 병합 결과는 이 연구의 학습에 들어가지 않는다.

@@ -61,6 +61,7 @@ def compare():
     if not comparisons:
         raise ValueError("The comparison table is empty")
     sizes = (int(sum(~held_out)), int(sum(held_out)))
+    errors, expected = [], []
     for result in comparisons:
         if (int(result["train_rows"]), int(result["test_rows"])) != sizes:
             raise ValueError("Observation counts differ from the published split")
@@ -76,8 +77,17 @@ def compare():
             model.fit(x[~held_out], y[~held_out])
             prediction = model.predict(x[held_out])
         error = np.mean(np.abs(y[held_out] - prediction))
-        print(f"{error:.4f}점  {label}")
-        np.testing.assert_allclose(error, float(result["MAE"]), rtol=0, atol=0.00005)
+        saved = float(result["MAE"])
+        errors.append(error)
+        expected.append(saved)
+        print(f"{error:.6f}점  기록 {saved:.6f}점  {label}")
+
+    # A refit can differ slightly across machines. Check the displayed values
+    # as well as a tighter absolute bound on the full-precision estimates.
+    np.testing.assert_allclose(errors, expected, rtol=0, atol=0.001)
+    for result, error, saved in zip(comparisons, errors, expected, strict=True):
+        if f"{error:.2f}" != f"{saved:.2f}":
+            raise ValueError(f"README score changed for {result['inputs']}")
 
 
 if __name__ == "__main__":
