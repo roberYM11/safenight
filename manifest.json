@@ -1,7 +1,7 @@
 {
   "format": "safenight-context-mirror-v1",
-  "collected_at": "2026-12-29T01:52:05.717Z",
-  "workflow_run_id": "52428412571",
+  "collected_at": "2026-12-29T23:34:57.219Z",
+  "workflow_run_id": "52637854373",
   "sources": [
     {
       "id": "songpa-lights",
@@ -10,7 +10,7 @@
           "role": "metadata",
           "official_url": "https://www.data.go.kr/data/15097746/fileData.do",
           "representation": "extracted_metadata",
-          "original_sha256": "99b9eea57ce45ea550ba1207a4dc4bc83c86a256f0b3b781ba1cf8524e92d531",
+          "original_sha256": "f752785a9889823b2eba59a1b86bb95bb564e88e0a7022f8a061df11d2cbc722",
           "sha256": "002580b00f1fd81b593b8514aef80b8cd887c969103ae83e5a8b512668ef3f1f",
           "size_bytes": 544,
           "content_type": "text/html; charset=utf-8",
@@ -20,11 +20,11 @@
           "role": "download_receipt",
           "official_url": "https://www.data.go.kr/tcs/dss/selectFileDataDownload.do",
           "representation": "raw",
-          "original_sha256": "1910b005860aee97a315e6cef0f9db8643a193bf1293c4575def950090db9dbf",
-          "sha256": "1910b005860aee97a315e6cef0f9db8643a193bf1293c4575def950090db9dbf",
+          "original_sha256": "452b062d58151799ac68e19fb5e795f16645e56b87098017e33122087ee33562",
+          "sha256": "452b062d58151799ac68e19fb5e795f16645e56b87098017e33122087ee33562",
           "size_bytes": 10436,
           "content_type": "text/html;charset=UTF-8",
-          "path": "objects/1910b005860aee97a315e6cef0f9db8643a193bf1293c4575def950090db9dbf.bin"
+          "path": "objects/452b062d58151799ac68e19fb5e795f16645e56b87098017e33122087ee33562.bin"
         },
         {
           "role": "csv",
@@ -45,7 +45,7 @@
           "role": "metadata",
           "official_url": "https://www.data.go.kr/data/15128039/fileData.do",
           "representation": "extracted_metadata",
-          "original_sha256": "bda1569fd65f736ff9e54ad63a38af2a3eda286416e905426f09956ee7419e65",
+          "original_sha256": "66b444980b40051c1fa172b49ee4bbd0c69f962d6a302753eee3f955582442d0",
           "sha256": "fa5f94484d9cf2288dcf4bf0b28cff4f03f158fb3a764d6edf4d905794b145fe",
           "size_bytes": 550,
           "content_type": "text/html; charset=utf-8",
@@ -55,11 +55,11 @@
           "role": "download_receipt",
           "official_url": "https://www.data.go.kr/tcs/dss/selectFileDataDownload.do",
           "representation": "raw",
-          "original_sha256": "d62c887e5c62032bd90cc1c93eeb67d3e76cce8567f89a8d89cec1a28625777f",
-          "sha256": "d62c887e5c62032bd90cc1c93eeb67d3e76cce8567f89a8d89cec1a28625777f",
+          "original_sha256": "d83b1e56778e58bb777b60ec9a86e103970ae696ab30c1ab3e72700b8d17ab2e",
+          "sha256": "d83b1e56778e58bb777b60ec9a86e103970ae696ab30c1ab3e72700b8d17ab2e",
           "size_bytes": 10975,
           "content_type": "text/html;charset=UTF-8",
-          "path": "objects/d62c887e5c62032bd90cc1c93eeb67d3e76cce8567f89a8d89cec1a28625777f.bin"
+          "path": "objects/d83b1e56778e58bb777b60ec9a86e103970ae696ab30c1ab3e72700b8d17ab2e.bin"
         },
         {
           "role": "csv",
@@ -90,7 +90,7 @@
           "role": "download_page",
           "official_url": "https://file.localdata.go.kr/file/cctv_info/info",
           "representation": "extracted_download_page",
-          "original_sha256": "456bf21aa83f90949d711206ae51c4c18d0b7b09d3fb7b59665d6e3710e82fee",
+          "original_sha256": "d75baa437bc794db1e60592fe8438a073d32560e9b90b1835e6fefe50e844844",
           "sha256": "f91c8d49af4a405226665db7e051408586ed69cbe06ebb31c2489f9c6a7866e7",
           "size_bytes": 135,
           "content_type": "text/html; charset=utf-8",
@@ -125,7 +125,7 @@
           "role": "download_page",
           "official_url": "https://file.localdata.go.kr/file/cctv_info/info",
           "representation": "extracted_download_page",
-          "original_sha256": "61d78a1963d611236968af54262fa843c370232a7e64ef292b02454abc6d16d0",
+          "original_sha256": "1de2473e89d9f5f31d10975d2772862cea0b70598e4aa5ee7f22c039a3abda4a",
           "sha256": "d0b15b4ec607114fe606d707159b2b411e4471cb42e809672129e059c3a3e26c",
           "size_bytes": 135,
           "content_type": "text/html; charset=utf-8",
